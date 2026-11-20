@@ -1,0 +1,38 @@
+{
+  "task": "real",
+  "model": "mamba",
+  "kwargs": {
+    "checkpoint_chunks": true,
+    "compile_scan": true,
+    "checkpoint": true
+  },
+  "seed": 1,
+  "bf16": false,
+  "steps": 20000,
+  "real_tokens_total": 297116536,
+  "real_tokens_per_step": 14855.8268,
+  "warmup": 500,
+  "best_step": 20000,
+  "best_metrics": {
+    "char_acc": 0.548867220614485,
+    "word_acc": 0.37469076735916146,
+    "word_precision": 0.3120928579888665,
+    "word_recall": 0.014886248721816405,
+    "word_f1": 0.028417056704699864,
+    "char_precision": 0.7086773294928453,
+    "char_recall": 0.051811350800681846,
+    "char_f1": 0.040047052087457444,
+    "levenshtein": 737.7137901127494,
+    "levenshtein_norm": 0.449912185702253,
+    "exact_match": 0.27580225498699046,
+    "char_acc_short": 0.7200564946164983,
+    "char_acc_long": 0.17780036020902112
+  },
+  "params": 5415963,
+  "flops_1024": 11671437312,
+  "loss_first": 3.4887266159057617,
+  "loss_last": 2.8324530601501463,
+  "sec_per_step": 1.9578029561588541,
+  "peak_mem_mb": 2673.76318359375,
+  "checkpoint": "models/part1/real_mamba_s1.pt"
+}

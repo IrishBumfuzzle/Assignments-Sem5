@@ -1,0 +1,13 @@
+{
+  "model": "sage",
+  "feature": "bert",
+  "seed": 4,
+  "config_hash": "c55a4ab4e5af",
+  "accuracy": 0.9051228437009932,
+  "precision": 0.8774914924647546,
+  "recall": 0.9420668058455115,
+  "f1": 0.9086332746035741,
+  "best_epoch": 60,
+  "val_f1": 0.9106239460370995,
+  "params": 328578
+}

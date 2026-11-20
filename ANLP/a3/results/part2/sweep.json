@@ -1,0 +1,296 @@
+[
+ {
+  "model": "gat",
+  "feature": "bert",
+  "lr": 0.01,
+  "wd": 0.01,
+  "val_f1": 0.7708875120984773
+ },
+ {
+  "model": "gat",
+  "feature": "bert",
+  "lr": 0.01,
+  "wd": 0.0005,
+  "val_f1": 0.7917931379757468
+ },
+ {
+  "model": "gat",
+  "feature": "bert",
+  "lr": 0.003,
+  "wd": 0.01,
+  "val_f1": 0.7100109995420791
+ },
+ {
+  "model": "gat",
+  "feature": "bert",
+  "lr": 0.003,
+  "wd": 0.0005,
+  "val_f1": 0.7908346957943437
+ },
+ {
+  "model": "gat",
+  "feature": "bert",
+  "lr": 0.001,
+  "wd": 0.01,
+  "val_f1": 0.7250893423733342
+ },
+ {
+  "model": "gat",
+  "feature": "bert",
+  "lr": 0.001,
+  "wd": 0.0005,
+  "val_f1": 0.8229042809621407
+ },
+ {
+  "model": "sage",
+  "feature": "bert",
+  "lr": 0.01,
+  "wd": 0.01,
+  "val_f1": 0.8496819880663563
+ },
+ {
+  "model": "sage",
+  "feature": "bert",
+  "lr": 0.01,
+  "wd": 0.0005,
+  "val_f1": 0.89141810570382
+ },
+ {
+  "model": "sage",
+  "feature": "bert",
+  "lr": 0.003,
+  "wd": 0.01,
+  "val_f1": 0.9493359010805936
+ },
+ {
+  "model": "sage",
+  "feature": "bert",
+  "lr": 0.003,
+  "wd": 0.0005,
+  "val_f1": 0.9118509957325747
+ },
+ {
+  "model": "sage",
+  "feature": "bert",
+  "lr": 0.001,
+  "wd": 0.01,
+  "val_f1": 0.9596002496830698
+ },
+ {
+  "model": "sage",
+  "feature": "bert",
+  "lr": 0.001,
+  "wd": 0.0005,
+  "val_f1": 0.9176603851302646
+ },
+ {
+  "model": "sage",
+  "feature": "content",
+  "lr": 0.01,
+  "wd": 0.01,
+  "val_f1": 0.6795646916565901
+ },
+ {
+  "model": "sage",
+  "feature": "content",
+  "lr": 0.01,
+  "wd": 0.0005,
+  "val_f1": 0.8183185768335148
+ },
+ {
+  "model": "sage",
+  "feature": "content",
+  "lr": 0.003,
+  "wd": 0.01,
+  "val_f1": 0.6795646916565901
+ },
+ {
+  "model": "sage",
+  "feature": "content",
+  "lr": 0.003,
+  "wd": 0.0005,
+  "val_f1": 0.9331488226689993
+ },
+ {
+  "model": "sage",
+  "feature": "content",
+  "lr": 0.001,
+  "wd": 0.01,
+  "val_f1": 0.6966005276464768
+ },
+ {
+  "model": "sage",
+  "feature": "content",
+  "lr": 0.001,
+  "wd": 0.0005,
+  "val_f1": 0.7283617330149246
+ },
+ {
+  "model": "gcn",
+  "feature": "bert",
+  "lr": 0.01,
+  "wd": 0.01,
+  "val_f1": 0.9500329321597509
+ },
+ {
+  "model": "gcn",
+  "feature": "bert",
+  "lr": 0.01,
+  "wd": 0.0005,
+  "val_f1": 0.9414643108675016
+ },
+ {
+  "model": "gcn",
+  "feature": "bert",
+  "lr": 0.003,
+  "wd": 0.01,
+  "val_f1": 0.9410090681072738
+ },
+ {
+  "model": "gcn",
+  "feature": "bert",
+  "lr": 0.003,
+  "wd": 0.0005,
+  "val_f1": 0.9342571823628821
+ },
+ {
+  "model": "gcn",
+  "feature": "bert",
+  "lr": 0.001,
+  "wd": 0.01,
+  "val_f1": 0.9305082749447715
+ },
+ {
+  "model": "gcn",
+  "feature": "bert",
+  "lr": 0.001,
+  "wd": 0.0005,
+  "val_f1": 0.9329896907216495
+ },
+ {
+  "model": "bigcn",
+  "feature": "bert",
+  "lr": 0.01,
+  "wd": 0.01,
+  "val_f1": 0.9442623348873349
+ },
+ {
+  "model": "bigcn",
+  "feature": "bert",
+  "lr": 0.01,
+  "wd": 0.0005,
+  "val_f1": 0.9479295214589333
+ },
+ {
+  "model": "bigcn",
+  "feature": "bert",
+  "lr": 0.003,
+  "wd": 0.01,
+  "val_f1": 0.957968476357268
+ },
+ {
+  "model": "bigcn",
+  "feature": "bert",
+  "lr": 0.003,
+  "wd": 0.0005,
+  "val_f1": 0.9476458917267659
+ },
+ {
+  "model": "bigcn",
+  "feature": "bert",
+  "lr": 0.001,
+  "wd": 0.01,
+  "val_f1": 0.9544658493870403
+ },
+ {
+  "model": "bigcn",
+  "feature": "bert",
+  "lr": 0.001,
+  "wd": 0.0005,
+  "val_f1": 0.9336803432905803
+ },
+ {
+  "model": "root_mlp",
+  "feature": "bert",
+  "lr": 0.01,
+  "wd": 0.01,
+  "val_f1": 0.7643375680580762
+ },
+ {
+  "model": "root_mlp",
+  "feature": "bert",
+  "lr": 0.01,
+  "wd": 0.0005,
+  "val_f1": 0.781607488591777
+ },
+ {
+  "model": "root_mlp",
+  "feature": "bert",
+  "lr": 0.003,
+  "wd": 0.01,
+  "val_f1": 0.7857766508077586
+ },
+ {
+  "model": "root_mlp",
+  "feature": "bert",
+  "lr": 0.003,
+  "wd": 0.0005,
+  "val_f1": 0.7851996370235934
+ },
+ {
+  "model": "root_mlp",
+  "feature": "bert",
+  "lr": 0.001,
+  "wd": 0.01,
+  "val_f1": 0.7863390994969942
+ },
+ {
+  "model": "root_mlp",
+  "feature": "bert",
+  "lr": 0.001,
+  "wd": 0.0005,
+  "val_f1": 0.7910213578331942
+ },
+ {
+  "model": "sage",
+  "feature": "profile",
+  "lr": 0.01,
+  "wd": 0.01,
+  "val_f1": 0.9142364543614367
+ },
+ {
+  "model": "sage",
+  "feature": "profile",
+  "lr": 0.01,
+  "wd": 0.0005,
+  "val_f1": 0.9559112626287762
+ },
+ {
+  "model": "sage",
+  "feature": "profile",
+  "lr": 0.003,
+  "wd": 0.01,
+  "val_f1": 0.9035227650382187
+ },
+ {
+  "model": "sage",
+  "feature": "profile",
+  "lr": 0.003,
+  "wd": 0.0005,
+  "val_f1": 0.9328130806391677
+ },
+ {
+  "model": "sage",
+  "feature": "profile",
+  "lr": 0.001,
+  "wd": 0.01,
+  "val_f1": 0.811221451758514
+ },
+ {
+  "model": "sage",
+  "feature": "profile",
+  "lr": 0.001,
+  "wd": 0.0005,
+  "val_f1": 0.8634382389507813
+ }
+]

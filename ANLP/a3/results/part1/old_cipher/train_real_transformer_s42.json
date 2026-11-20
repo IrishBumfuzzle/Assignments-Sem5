@@ -1,0 +1,36 @@
+{
+  "task": "real",
+  "model": "transformer",
+  "kwargs": {
+    "checkpoint": true
+  },
+  "seed": 42,
+  "bf16": false,
+  "steps": 5000,
+  "real_tokens_total": 76207874,
+  "real_tokens_per_step": 15241.5748,
+  "warmup": 500,
+  "best_step": 5000,
+  "best_metrics": {
+    "char_acc": 0.19934982876759239,
+    "word_acc": 0.024461277545947135,
+    "word_precision": 0.22778745644599302,
+    "word_recall": 0.002954652023343446,
+    "word_f1": 0.005833635425671343,
+    "char_precision": 0.16729415761757166,
+    "char_recall": 0.03835996946055423,
+    "char_f1": 0.013540517372599268,
+    "levenshtein": 749.1734605377277,
+    "levenshtein_norm": 0.7885929488743303,
+    "exact_match": 0.023417172593235037,
+    "char_acc_short": 0.21245742711370988,
+    "char_acc_long": 0.17093802905581612
+  },
+  "params": 5274651,
+  "flops_1024": 13894017024,
+  "loss_first": 3.517694282531738,
+  "loss_last": 2.860452890396118,
+  "sec_per_step": 0.3286130921867676,
+  "peak_mem_mb": 2327.41943359375,
+  "checkpoint": "models/part1/real_transformer.pt"
+}

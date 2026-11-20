@@ -1,0 +1,79 @@
+{
+  "task": "s0",
+  "model": "deltanet",
+  "kwargs": {
+    "checkpoint": true
+  },
+  "seed": 42,
+  "bf16": true,
+  "steps": 2000,
+  "real_tokens_total": 30387457,
+  "real_tokens_per_step": 15193.7285,
+  "warmup": 200,
+  "best_step": 2000,
+  "best_metrics": {
+    "char_acc": 1.0,
+    "word_acc": 1.0,
+    "word_precision": 1.0,
+    "word_recall": 1.0,
+    "word_f1": 1.0,
+    "char_precision": 1.0,
+    "char_recall": 1.0,
+    "char_f1": 1.0,
+    "levenshtein": 0.0,
+    "levenshtein_norm": 0.0,
+    "exact_match": 1.0,
+    "char_acc_short": 1.0,
+    "char_acc_long": null,
+    "char_acc_postcrib": 1.0,
+    "acc_by_distance": {
+      "0-8": {
+        "hits": 7215,
+        "count": 7215,
+        "acc": 1.0
+      },
+      "8-16": {
+        "hits": 5615,
+        "count": 5615,
+        "acc": 1.0
+      },
+      "16-32": {
+        "hits": 9169,
+        "count": 9169,
+        "acc": 1.0
+      },
+      "32-64": {
+        "hits": 17216,
+        "count": 17216,
+        "acc": 1.0
+      },
+      "64-128": {
+        "hits": 33903,
+        "count": 33903,
+        "acc": 1.0
+      },
+      "128-256": {
+        "hits": 66276,
+        "count": 66276,
+        "acc": 1.0
+      },
+      "256-512": {
+        "hits": 125463,
+        "count": 125463,
+        "acc": 1.0
+      },
+      "512-1024": {
+        "hits": 211315,
+        "count": 211315,
+        "acc": 1.0
+      }
+    }
+  },
+  "params": 5304219,
+  "flops_1024": 11221721088,
+  "loss_first": 3.3625494241714478,
+  "loss_last": 4.035121605738823e-07,
+  "sec_per_step": 0.4746415315967752,
+  "peak_mem_mb": 764.31884765625,
+  "checkpoint": "models/part1/s0_deltanet.pt"
+}

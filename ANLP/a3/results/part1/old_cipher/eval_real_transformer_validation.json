@@ -1,0 +1,20 @@
+{
+  "task": "real",
+  "model": "transformer",
+  "split": "validation",
+  "rows": 1153,
+  "bf16": true,
+  "char_acc": 0.19919317938019615,
+  "word_acc": 0.02445781366424136,
+  "word_precision": 0.22594688724423162,
+  "word_recall": 0.0029320543023236105,
+  "word_f1": 0.005788986425440308,
+  "char_precision": 0.16630600313663596,
+  "char_recall": 0.038357708061599875,
+  "char_f1": 0.013535157908478122,
+  "levenshtein": 749.1760624457936,
+  "levenshtein_norm": 0.7887159872372997,
+  "exact_match": 0.023417172593235037,
+  "char_acc_short": 0.21223057966102696,
+  "char_acc_long": 0.17093353976048375
+}

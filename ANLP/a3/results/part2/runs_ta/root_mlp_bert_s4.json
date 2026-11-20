@@ -1,0 +1,13 @@
+{
+  "model": "root_mlp",
+  "feature": "bert",
+  "seed": 4,
+  "config_hash": "c55a4ab4e5af",
+  "accuracy": 0.7023000522739153,
+  "precision": 0.6638549135385913,
+  "recall": 0.8215031315240083,
+  "f1": 0.7343130394215068,
+  "best_epoch": 13,
+  "val_f1": 0.7791798107255521,
+  "params": 115202
+}

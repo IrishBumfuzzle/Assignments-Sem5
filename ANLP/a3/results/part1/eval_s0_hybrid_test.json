@@ -1,0 +1,63 @@
+{
+  "task": "s0",
+  "model": "hybrid",
+  "split": "test",
+  "rows": 1318,
+  "bf16": true,
+  "char_acc": 1.0,
+  "word_acc": 1.0,
+  "word_precision": 1.0,
+  "word_recall": 1.0,
+  "word_f1": 1.0,
+  "char_precision": 1.0,
+  "char_recall": 1.0,
+  "char_f1": 1.0,
+  "levenshtein": 0.0,
+  "levenshtein_norm": 0.0,
+  "exact_match": 1.0,
+  "char_acc_short": 1.0,
+  "char_acc_long": null,
+  "char_acc_postcrib": 1.0,
+  "acc_by_distance": {
+    "0-8": {
+      "hits": 8355,
+      "count": 8355,
+      "acc": 1.0
+    },
+    "8-16": {
+      "hits": 6591,
+      "count": 6591,
+      "acc": 1.0
+    },
+    "16-32": {
+      "hits": 10545,
+      "count": 10545,
+      "acc": 1.0
+    },
+    "32-64": {
+      "hits": 19581,
+      "count": 19581,
+      "acc": 1.0
+    },
+    "64-128": {
+      "hits": 38715,
+      "count": 38715,
+      "acc": 1.0
+    },
+    "128-256": {
+      "hits": 75924,
+      "count": 75924,
+      "acc": 1.0
+    },
+    "256-512": {
+      "hits": 143559,
+      "count": 143559,
+      "acc": 1.0
+    },
+    "512-1024": {
+      "hits": 237198,
+      "count": 237198,
+      "acc": 1.0
+    }
+  }
+}

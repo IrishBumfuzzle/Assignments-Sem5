@@ -1,0 +1,20 @@
+{
+  "task": "real",
+  "model": "deltanet",
+  "split": "validation",
+  "rows": 1153,
+  "bf16": true,
+  "char_acc": 0.1989476748086635,
+  "word_acc": 0.023873591850751167,
+  "word_precision": 0.20628930817610064,
+  "word_recall": 0.0027795196854397235,
+  "word_f1": 0.0054851332820495665,
+  "char_precision": 0.16409290393132417,
+  "char_recall": 0.038351343387812195,
+  "char_f1": 0.013516250851928722,
+  "levenshtein": 749.201214223764,
+  "levenshtein_norm": 0.7885816418799643,
+  "exact_match": 0.02168256721595837,
+  "char_acc_short": 0.21189671651667366,
+  "char_acc_long": 0.17087955967783972
+}

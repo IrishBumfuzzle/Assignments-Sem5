@@ -1,0 +1,81 @@
+{
+  "task": "s1",
+  "model": "mamba",
+  "kwargs": {
+    "checkpoint_chunks": true,
+    "compile_scan": true,
+    "checkpoint": true
+  },
+  "seed": 42,
+  "bf16": false,
+  "steps": 20000,
+  "real_tokens_total": 307847736,
+  "real_tokens_per_step": 15392.3868,
+  "warmup": 500,
+  "best_step": 19000,
+  "best_metrics": {
+    "char_acc": 0.9804837951973941,
+    "word_acc": 0.7161909238878096,
+    "word_precision": 0.9130429489676666,
+    "word_recall": 0.91354340491358,
+    "word_f1": 0.9132931083820924,
+    "char_precision": 0.9784463630747069,
+    "char_recall": 0.9746407510534857,
+    "char_f1": 0.9765229560157569,
+    "levenshtein": 7.131830008673027,
+    "levenshtein_norm": 0.019516204802606196,
+    "exact_match": 0.391153512575889,
+    "char_acc_short": 0.9804837951973941,
+    "char_acc_long": null,
+    "char_acc_postcrib": 0.9755258710127679,
+    "acc_by_distance": {
+      "0-8": {
+        "hits": 8797,
+        "count": 9005,
+        "acc": 0.9769017212659633
+      },
+      "8-16": {
+        "hits": 6903,
+        "count": 7215,
+        "acc": 0.9567567567567568
+      },
+      "16-32": {
+        "hits": 9851,
+        "count": 10345,
+        "acc": 0.952247462542291
+      },
+      "32-64": {
+        "hits": 16681,
+        "count": 17379,
+        "acc": 0.9598365843834513
+      },
+      "64-128": {
+        "hits": 32946,
+        "count": 33978,
+        "acc": 0.9696274059685679
+      },
+      "128-256": {
+        "hits": 64939,
+        "count": 66381,
+        "acc": 0.9782769165875778
+      },
+      "256-512": {
+        "hits": 123981,
+        "count": 125807,
+        "acc": 0.9854857042930838
+      },
+      "512-1024": {
+        "hits": 209927,
+        "count": 212138,
+        "acc": 0.9895775391490444
+      }
+    }
+  },
+  "params": 5415963,
+  "flops_1024": 11671437312,
+  "loss_first": 3.551885461807251,
+  "loss_last": 0.034433967992663385,
+  "sec_per_step": 1.5743987536434783,
+  "peak_mem_mb": 2673.76318359375,
+  "checkpoint": "models/part1/s1_mamba.pt"
+}

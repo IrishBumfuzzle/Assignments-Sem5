@@ -1,0 +1,171 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=small,skip=3pt,labelsep=none]{caption}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\setlist{nosep,leftmargin=1.3em,itemsep=1.5pt,topsep=1.5pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+\title{\vspace{-1.3cm}\Large\textbf{ANLP Assignment 3}\vspace{-0.4cm}}
+\author{Ojas Kataria (2024114008)}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.0cm}
+
+\section{Part A: Neural Cipher Decryption}
+
+\subsection{Models (Parameter-Matched at $d{=}256$)}
+
+All four causal models are written from scratch in PyTorch with a shared $(b_i,q_i)$ + sinusoidal forward/reverse position front end and linear cross-entropy head, matched within $2.8\%$ parameters ($5.27\text{--}5.42\text{M}$; Table~\ref{tab:a}):
+\begin{itemize}
+    \item \textbf{Transformer} ($5.27\text{M}$): $6$ pre-norm causal attention layers ($8$ heads, RoPE) + SwiGLU MLP.
+    \item \textbf{Mamba} ($5.42\text{M}$): $12$ S6 blocks (expand $2$, state $16$, causal conv $4$) via chunked scan.
+    \item \textbf{DeltaNet} ($5.30\text{M}$): $6$ layers ($4$ heads, $L_2$-normed $q,k$, short conv), SwiGLU MLP, and chunkwise WY updates ($S_t = S_{t-1}(I - \beta_t k_t k_t^\top) + \beta_t v_t k_t^\top$).
+    \item \textbf{Hybrid $[\text{M},\text{M},\text{D}]\times 3$} ($5.36\text{M}$): $9$ blocks pairing two Mamba blocks with one DeltaNet + SwiGLU block per stage; Mamba extracts local shift/phase features to query DeltaNet's orthogonal associative memory.
+\end{itemize}
+
+\subsection{Results and Hypothesis Analysis}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lccccc}\toprule
+Model & Params & MFLOPs/tok & S0 acc & S1 acc ($i{\ge}8$) & Val acc (3 seeds) \\\midrule
+Transformer & 5.27M & 13.6 & 1.000 & 0.998 & 0.5023$\pm$0.0025 \\
+Mamba       & 5.42M & 11.4 & 1.000 & 0.972 & 0.5423$\pm$0.0062 \\
+DeltaNet    & 5.30M & 11.0 & 1.000 & 1.000 & 0.5093$\pm$0.0051 \\
+Hybrid      & 5.36M & 11.2 & 1.000 & 1.000 & 0.5396$\pm$0.0032 \\
+\bottomrule\end{tabular}
+\caption{}\label{tab:a}
+\end{table}
+
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccccc}\toprule
+Model & Char acc & $L{\le}1024$ & $L{>}1024$ & Word acc & Word P & Word R & Word F1 & Levenshtein \\\midrule
+Transformer & 0.488 & 0.634 & 0.174 & 0.319 & 0.325 & 0.012 & 0.023 & 729.4 \\
+Mamba       & 0.526 & 0.688 & 0.176 & \textbf{0.353} & \textbf{0.355} & 0.013 & 0.025 & 727.3 \\
+DeltaNet    & 0.496 & 0.645 & 0.175 & 0.328 & 0.333 & 0.012 & 0.024 & 729.1 \\
+Hybrid      & \textbf{0.529} & \textbf{0.693} & \textbf{0.176} & 0.351 & 0.323 & \textbf{0.014} & \textbf{0.027} & \textbf{726.7} \\
+$(L,i)$-majority & 0.187 & -- & -- & 0.021 & 0.232 & 0.003 & 0.006 & 737.4 \\
+\bottomrule\end{tabular}
+\caption{}\label{tab:real}
+\end{table}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.6\linewidth,height=4.2cm,xlabel={Token position $i$},ylabel={Rate / Accuracy},
+xtick={0,1,2,3,4,5,6,7,8},xticklabels={0--8,8--16,16--32,32--64,64--128,128--256,256--512,512--1k,1k+},
+x tick label style={font=\scriptsize,rotate=30,anchor=east},
+legend style={font=\scriptsize,at={(0.97,0.50)},anchor=east,draw=none,fill=white,fill opacity=0.85},
+ymin=0.05,ymax=1.05,grid=major]
+\addplot[thick,mark=*,mark size=1.4pt,blue!75!black] coordinates {(0,0.9502) (1,0.6092) (2,0.3729) (3,0.1848) (4,0.1689) (5,0.1694) (6,0.1693) (7,0.1708) (8,0.1700)};
+\addlegendentry{Char acc}
+\addplot[thick,dashed,mark=square*,mark size=1.3pt,red!75!black] coordinates {(0,0.0948) (1,0.1848) (2,0.4137) (3,0.8816) (4,0.9992) (5,0.9991) (6,0.9986) (7,0.9981) (8,0.9973)};
+\addlegendentry{Pred space}
+\end{axis}
+\end{tikzpicture}
+\caption{Hybrid test character accuracy and predicted-space rate vs.\ position $i$.}\label{fig:pos}
+\end{figure}
+
+\textbf{H1A (synthetic ciphers): mostly supported.} S0 uses one fixed 8-character periodic key; S1 draws a fresh key per row that can only be recovered from an encrypted 8-character crib at the row start. On S0 every model is exact, confirming the pipeline end to end. On S1 the predicted ordering holds (Table~\ref{tab:a}): Hybrid $\approx$ DeltaNet ($1.000$) $>$ Transformer ($0.998$) $>$ Mamba ($0.972$). DeltaNet's delta-rule memory stores the 8 key bindings exactly and the Hybrid inherits this with three DeltaNet layers, while Mamba's decaying diagonal state is the only one clearly below ceiling. The predicted \emph{shape} was wrong: Mamba is worst just after the crib ($0.945$ at distance 16--32) and improves to $0.988$ by 512--1024, likely because a periodic key over a long row is also breakable by frequency analysis. The Hybrid matches DeltaNet but does not beat it, as the task saturates the recall-capable models.
+
+\textbf{H1B (released cipher): rejected.}
+H1B predicted that every model would stay at the $(L,i)$-majority prior. On the released test set (whole rows, short/long split at $1{,}024$ characters), all models decisively beat this prior ($0.488\text{--}0.529$ vs.\ $0.187$; Table~\ref{tab:real}). Yet Figure~\ref{fig:pos} reveals that decryption succeeds only near the row start: Hybrid accuracy falls from $95.0\%$ ($i{<}8$) to $60.9\%$ ($8\text{--}15$), $37.3\%$ ($16\text{--}31$), and $18.5\%$ ($32\text{--}63$), flattening at $17.0\%$ for $i{\ge}64$. That is the English space unigram frequency, and in this region the model predicts spaces $99.9\%$ of the time.
+\begin{itemize}
+    \item \textbf{Why:} Near $i{=}0$, history is short and $b_i$ acts like a learnable position-keyed substitution. Deeper in a row, $p_i$ depends on $\sim 24\text{--}32$ prior plaintext characters that must be decrypted inside one parallel forward pass of depth $6\text{--}12$; errors compound along this serial chain until cross-entropy minimizes uncertainty by outputting \texttt{' '}.
+    \item \textbf{Proving using TF:} Teacher-forcing $p_{i-1}$ as input to DeltaNet lifts validation accuracy to $0.731$ and \textbf{long rows ($L{>}1024$) from $0.175$ to $0.624$} (word F1 $0.024 \to 0.171$, Levenshtein $741 \to 336$), proving the key is learnable deep into a sequence once prior plaintext is known.
+    \item \textbf{Selective SSM edge \& metric gap:} On validation (Table~\ref{tab:a}, mean over seeds 42, 1, 2; baseline $0.199$), Mamba ($0.542$) and Hybrid ($0.540$) beat DeltaNet ($0.509$) and Transformer ($0.502$) beyond seed spread ($\text{std}\le 0.006$) because Mamba's causal conv and selective decay $\exp(\Delta_t A)$ naturally retain fading local context. Meanwhile, word accuracy ($\sim 0.35$) far exceeds word F1 ($\sim 0.027$) because word accuracy macro-averages per row ($\sim 50\%$ are short $\le 32$-char rows decoded cleanly), whereas word P/R/F1 micro-average over all words (dominated by long space-filled rows).
+\end{itemize}
+
+\subsection{Inference Scaling and Memory (H2)}
+
+\begin{table}[h]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l c rrrrrrrr}\toprule
+ & MFLOPs/tok & \multicolumn{2}{c}{$L{=}512$} & \multicolumn{2}{c}{$L{=}2048$} & \multicolumn{2}{c}{$L{=}8192$} & \multicolumn{2}{c}{$L{=}13298$} \\
+Model & $L{=}512 / 13298$ & tok/s & MB & tok/s & MB & tok/s & MB & tok/s & MB \\\midrule
+Transformer & 11.9 / 52.7 & 116k & 60 & 44k & 367 & 21k & 718 & 13k & 1128 \\
+Mamba       & 11.4 / 11.4 & 33k  & 57 & 40k & 74  & 36k & 157 & 46k & 229 \\
+DeltaNet    & 11.0 / 11.0 & 57k  & 45 & 113k & 66 & 136k & 150 & 127k & 249 \\
+Hybrid      & 11.2 / 11.2 & 40k  & 55 & 65k & 72  & 71k & 156 & 68k & 248 \\
+\bottomrule\end{tabular}
+\caption{}\label{tab:scale}
+\end{table}
+\textbf{H2: supported.} Table~\ref{tab:scale} shows single-sequence inference cost (batch 1, BF16, RTX 4050, peak memory including weights). Transformer FLOPs/token grow linearly with length ($11.9\text{M}\to 52.7\text{M}$), so at $L{=}13{,}298$ its throughput is $8.7\times$ lower than at $L{=}512$ and its memory reaches $1{,}128\text{ MB}$. The recurrent models keep FLOPs/token constant ($11.0\text{--}11.4\text{M}$) and stay under $250\text{ MB}$, far below the $10\text{ GB}$ limit. At $L{=}13{,}298$, DeltaNet's chunkwise WY matmuls make it $9.6\times$ faster than the Transformer and $2.8\times$ faster than Mamba's sequential scan.
+
+\section{Part B: Fake-News Detection on UPFD GossipCop}
+
+\subsection{Task Topology and Model Summary}
+
+Cascades average $57.5$ nodes (median $49$, max $199$), with $76.7\%$ of retweeter edges attached directly to the root news node, forming shallow star-like trees. \textbf{Root-MLP} ($115\text{k}$ params on \texttt{bert}); \textbf{GCN}, \textbf{GraphSAGE}, and \textbf{GAT} ($214\text{k}/329\text{k}/214\text{k}$, 2 layers of width $128$ on the symmetrized graph + max-pool + root projection); and \textbf{Bi-GCN} ($428\text{k}$, top-down and bottom-up GCN branches with per-layer root injection + mean-pool).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc}\toprule
+Model (\texttt{bert}) & Accuracy & Precision & Recall & F1 \\\midrule
+Root-only MLP & 0.720$\pm$0.015 & 0.707$\pm$0.039 & 0.760$\pm$0.047 & 0.731$\pm$0.005 \\
+GCN           & 0.932$\pm$0.006 & 0.929$\pm$0.017 & 0.936$\pm$0.014 & 0.932$\pm$0.006 \\
+GraphSAGE     & 0.906$\pm$0.013 & 0.870$\pm$0.019 & 0.956$\pm$0.013 & 0.911$\pm$0.012 \\
+GAT           & 0.709$\pm$0.047 & 0.641$\pm$0.046 & 0.965$\pm$0.015 & 0.769$\pm$0.028 \\
+Bi-GCN        & \textbf{0.937$\pm$0.002} & \textbf{0.944$\pm$0.006} & 0.928$\pm$0.010 & \textbf{0.936$\pm$0.003} \\
+\midrule
+\multicolumn{5}{l}{\textit{Feature ablation (GraphSAGE fixed)}} \\
+\texttt{profile} (10-d)  & 0.925$\pm$0.012 & 0.888$\pm$0.024 & 0.973$\pm$0.009 & 0.928$\pm$0.010 \\
+\texttt{spacy} (300-d)   & \textbf{0.959$\pm$0.005} & \textbf{0.950$\pm$0.004} & 0.969$\pm$0.010 & \textbf{0.959$\pm$0.005} \\
+\texttt{bert} (768-d)    & 0.906$\pm$0.013 & 0.870$\pm$0.019 & 0.956$\pm$0.013 & 0.911$\pm$0.012 \\
+\texttt{content} (310-d) & 0.913$\pm$0.032 & 0.864$\pm$0.050 & \textbf{0.985$\pm$0.005} & 0.920$\pm$0.027 \\
+\bottomrule\end{tabular}
+\caption{}\label{tab:b}
+\end{table}
+
+\subsection{Architecture Comparison and Feature Ablation}
+
+\textbf{Does the propagation graph help?} \textbf{Yes, by $+20.5$ F1 points} ($0.731$ Root-MLP $\to 0.936$ Bi-GCN). Table~\ref{tab:b} reports test mean$\pm$std over 5 seeds at the best validation-F1 checkpoint, with fake as the positive class. On celebrity gossip, headline BERT embeddings alone are weak; user-history features and spread structure drive classification (consistent with Dou et al., 2021). The ranking \textbf{Bi-GCN $\approx$ GCN $>$ GraphSAGE $\gg$ GAT} reflects how each aggregator handles shallow star topologies:
+\begin{itemize}
+    \item \textbf{Bi-GCN ($0.936 \pm 0.003$)} achieves the best F1 and lowest variance by separating top-down diffusion from bottom-up aggregation while injecting root features at each layer so leaf flooding does not dilute the source post.
+    \item \textbf{GCN ($0.932 \pm 0.006$)} nearly ties Bi-GCN: on $76.7\%$ 1-hop stars, 2-hop symmetric normalization $(d_u d_v)^{-1/2}$ captures the cascade and retains neighborhood degree/size cues.
+    \item \textbf{GraphSAGE ($0.911 \pm 0.012$)} trails GCN (precision $0.870$ vs.\ $0.929$): mean aggregation discards cascade size, and separate self/neighbor maps ($329\text{k}$ params) overfit $1{,}092$ graphs on $768$-d inputs.
+    \item \textbf{GAT ($0.769 \pm 0.028$)} collapses to high recall ($0.965$) and low precision ($0.641$): per-target softmax normalizes attention weights over hundreds of star leaves, which erases degree and cascade size, while $0.5$ attention dropout destabilizes leaf weighting and biases predictions positive.
+\end{itemize}
+
+\textbf{Feature ablation (GraphSAGE fixed):} \textbf{spaCy ($0.959$) $>$ profile ($0.928$) $\approx$ content ($0.920$) $>$ BERT ($0.911$)}.
+\begin{itemize}
+    \item \textbf{Profile ($10$-d) beats BERT ($768$-d)} ($0.928$ vs.\ $0.911$) with $8.8\times$ fewer parameters ($37.5\text{k}$ vs.\ $328.6\text{k}$), showing that \emph{who} shares a story (account credibility/activity metadata) is a cleaner signal than high-dimensional text features.
+    \item \textbf{Static word2vec (\texttt{spacy}, $300$-d) excels ($0.959 \pm 0.005$)} because low-variance lexical averages generalize better from $1{,}092$ training graphs than frozen $768$-d BERT embeddings.
+    \item \textbf{Why \texttt{content} ($310$-d) underperforms \texttt{spacy} with $5.4\times$ higher variance ($\text{std } 0.027$):} Inspecting the raw UPFD matrices shows that \texttt{spacy} is zero-centered ($[-1.77, 2.62]$, mean $0.0001$), while \texttt{content} (spaCy+profile) is min-max scaled to $[0, 1]$ (mean $0.495$). Without input normalization, all-positive activations with mean $\approx 0.5$ create correlated weight gradients across layers and unstable optimization across seeds.
+\end{itemize}
+
+\clearpage
+\section*{Links and References}
+
+\begin{itemize}
+    \item \textbf{HuggingFace Models:} \url{https://huggingface.co/irishbumfuzzle/anlp-a3-part1}
+    \item \textbf{W\&B Logs (Part A):} \url{https://forge.coreweave.com/wandb/irishbumfuzzle-team/anlp-a3-part1}
+    \item \textbf{W\&B Logs (Part B):} \url{https://forge.coreweave.com/wandb/irishbumfuzzle-team/anlp-a3-part2}
+\end{itemize}
+
+\vspace{4pt}
+\small
+\textbf{References}
+\begin{enumerate}
+    \item Gu, A., Goel, K., \& R\'e, C. (2021). Efficiently Modeling Long Sequences with Structured State Spaces (S4). \textit{ICLR}.
+    \item Rush, A., \& Karamcheti, S. (2022). The Annotated S4.
+    \item Gu, A., \& Dao, T. (2023). Mamba: Linear-Time Sequence Modeling with Selective State Spaces. \textit{arXiv:2312.00752}.
+    \item Yang, S., Wang, B., Zhang, Y., Shen, Y., \& Kim, Y. (2024). Parallelizing Linear Transformers with the Delta Rule over Sequence Length (DeltaNet). \textit{NeurIPS}.
+    \item Vaswani, A., et al. (2017). Attention Is All You Need. \textit{NeurIPS}.
+    \item Devlin, J., et al. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. \textit{NAACL}.
+    \item Kipf, T. N., \& Welling, M. (2017). Semi-Supervised Classification with Graph Convolutional Networks. \textit{ICLR}.
+    \item Hamilton, W. L., Ying, R., \& Leskovec, J. (2017). Inductive Representation Learning on Large Graphs (GraphSAGE). \textit{NeurIPS}.
+    \item Veli\v{c}kovi\'c, P., et al. (2018). Graph Attention Networks (GAT). \textit{ICLR}.
+    \item Bian, T., et al. (2020). Rumor Detection on Social Media with Bi-Directional Graph Convolutional Networks (Bi-GCN). \textit{AAAI}.
+    \item Dou, Y., Shu, K., Xia, C., Yu, P. S., \& Sun, L. (2021). User Preference-aware Fake News Detection (UPFD). \textit{SIGIR}.
+\end{enumerate}
+
+\end{document}

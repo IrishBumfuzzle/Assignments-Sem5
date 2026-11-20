@@ -1,0 +1,36 @@
+{
+  "task": "real",
+  "model": "deltanet",
+  "kwargs": {
+    "checkpoint": true
+  },
+  "seed": 42,
+  "bf16": false,
+  "steps": 20000,
+  "real_tokens_total": 297012648,
+  "real_tokens_per_step": 14850.6324,
+  "warmup": 500,
+  "best_step": 20000,
+  "best_metrics": {
+    "char_acc": 0.5049089612431046,
+    "word_acc": 0.3432324965251083,
+    "word_precision": 0.3424439853805816,
+    "word_recall": 0.012174522199436186,
+    "word_f1": 0.023513109513262263,
+    "char_precision": 0.7355498810116806,
+    "char_recall": 0.048373817033723836,
+    "char_f1": 0.03332845099328479,
+    "levenshtein": 740.9427580225499,
+    "levenshtein_norm": 0.49223810139215024,
+    "exact_match": 0.2593235039028621,
+    "char_acc_short": 0.6569671529383165,
+    "char_acc_long": 0.17531029847518512
+  },
+  "params": 5304219,
+  "flops_1024": 11221721088,
+  "loss_first": 3.4441975593566894,
+  "loss_last": 2.836035966873169,
+  "sec_per_step": 0.4552634931193199,
+  "peak_mem_mb": 947.16552734375,
+  "checkpoint": "models/part1/real_deltanet.pt"
+}

@@ -1,0 +1,81 @@
+{
+  "task": "s1",
+  "model": "hybrid",
+  "kwargs": {
+    "checkpoint_chunks": true,
+    "compile_scan": true,
+    "checkpoint": true
+  },
+  "seed": 42,
+  "bf16": false,
+  "steps": 20000,
+  "real_tokens_total": 307847736,
+  "real_tokens_per_step": 15392.3868,
+  "warmup": 500,
+  "best_step": 19000,
+  "best_metrics": {
+    "char_acc": 0.9999970399225644,
+    "word_acc": 0.9999822999451299,
+    "word_precision": 0.9999878195836733,
+    "word_recall": 0.9999878195836733,
+    "word_f1": 0.9999878195836733,
+    "char_precision": 0.999998712561282,
+    "char_recall": 0.9999989679251787,
+    "char_f1": 0.999998840224852,
+    "levenshtein": 0.0008673026886383347,
+    "levenshtein_norm": 2.960077435625716e-06,
+    "exact_match": 0.9991326973113617,
+    "char_acc_short": 0.9999970399225644,
+    "char_acc_long": null,
+    "char_acc_postcrib": 0.9999969568326715,
+    "acc_by_distance": {
+      "0-8": {
+        "hits": 9005,
+        "count": 9005,
+        "acc": 1.0
+      },
+      "8-16": {
+        "hits": 7215,
+        "count": 7215,
+        "acc": 1.0
+      },
+      "16-32": {
+        "hits": 10345,
+        "count": 10345,
+        "acc": 1.0
+      },
+      "32-64": {
+        "hits": 17379,
+        "count": 17379,
+        "acc": 1.0
+      },
+      "64-128": {
+        "hits": 33978,
+        "count": 33978,
+        "acc": 1.0
+      },
+      "128-256": {
+        "hits": 66381,
+        "count": 66381,
+        "acc": 1.0
+      },
+      "256-512": {
+        "hits": 125806,
+        "count": 125807,
+        "acc": 0.9999920513166994
+      },
+      "512-1024": {
+        "hits": 212138,
+        "count": 212138,
+        "acc": 1.0
+      }
+    }
+  },
+  "params": 5360091,
+  "flops_1024": 11446579200,
+  "loss_first": 3.402399682998657,
+  "loss_last": 4.92210239144697e-07,
+  "sec_per_step": 0.945183923841361,
+  "peak_mem_mb": 2612.392578125,
+  "checkpoint": "models/part1/s1_hybrid.pt"
+}

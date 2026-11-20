@@ -1,0 +1,195 @@
+{
+  "device": "cuda",
+  "bf16": true,
+  "peak_vram_includes_weights": true,
+  "lengths": [
+    512,
+    2048,
+    8192,
+    13298
+  ],
+  "warmup": 1,
+  "timed": 3,
+  "models": {
+    "transformer": {
+      "kwargs": {
+        "checkpoint": false
+      },
+      "params": 5274651,
+      "results": [
+        {
+          "length": 512,
+          "flops": 6110244864,
+          "flops_per_token": 11934072.0,
+          "seconds": 0.004428175976499915,
+          "tokens_per_sec": 115623.22787467248,
+          "peak_vram_mb": 60.0166015625,
+          "error": null
+        },
+        {
+          "length": 2048,
+          "flops": 34482143232,
+          "flops_per_token": 16836984.0,
+          "seconds": 0.046610580640845,
+          "tokens_per_sec": 43938.521508254526,
+          "peak_vram_mb": 366.8251953125,
+          "error": null
+        },
+        {
+          "length": 8192,
+          "flops": 298587193344,
+          "flops_per_token": 36448632.0,
+          "seconds": 0.3930625917079548,
+          "tokens_per_sec": 20841.46436933548,
+          "peak_vram_mb": 717.5048828125,
+          "error": null
+        },
+        {
+          "length": 13298,
+          "flops": 701429393232,
+          "flops_per_token": 52746984.0,
+          "seconds": 1.0001344729680568,
+          "tokens_per_sec": 13296.212018905906,
+          "peak_vram_mb": 1127.54052734375,
+          "error": null
+        }
+      ]
+    },
+    "mamba": {
+      "kwargs": {
+        "checkpoint_chunks": true,
+        "compile_scan": true,
+        "checkpoint": false
+      },
+      "params": 5415963,
+      "results": [
+        {
+          "length": 512,
+          "flops": 5835718656,
+          "flops_per_token": 11397888.0,
+          "seconds": 0.015463872618662814,
+          "tokens_per_sec": 33109.429482889354,
+          "peak_vram_mb": 56.8212890625,
+          "error": null
+        },
+        {
+          "length": 2048,
+          "flops": 23342874624,
+          "flops_per_token": 11397888.0,
+          "seconds": 0.051750846672803164,
+          "tokens_per_sec": 39574.23175988914,
+          "peak_vram_mb": 73.6845703125,
+          "error": null
+        },
+        {
+          "length": 8192,
+          "flops": 93371498496,
+          "flops_per_token": 11397888.0,
+          "seconds": 0.23004330395876119,
+          "tokens_per_sec": 35610.68659259277,
+          "peak_vram_mb": 157.3876953125,
+          "error": null
+        },
+        {
+          "length": 13298,
+          "flops": 151569114624,
+          "flops_per_token": 11397888.0,
+          "seconds": 0.2876082156629612,
+          "tokens_per_sec": 46236.50951467777,
+          "peak_vram_mb": 228.8896484375,
+          "error": null
+        }
+      ]
+    },
+    "deltanet": {
+      "kwargs": {
+        "checkpoint": false
+      },
+      "params": 5304219,
+      "results": [
+        {
+          "length": 512,
+          "flops": 5610860544,
+          "flops_per_token": 10958712.0,
+          "seconds": 0.008996055616686741,
+          "tokens_per_sec": 56913.83221889976,
+          "peak_vram_mb": 45.0771484375,
+          "error": null
+        },
+        {
+          "length": 2048,
+          "flops": 22443442176,
+          "flops_per_token": 10958712.0,
+          "seconds": 0.018131769301059347,
+          "tokens_per_sec": 112950.91868835689,
+          "peak_vram_mb": 66.1357421875,
+          "error": null
+        },
+        {
+          "length": 8192,
+          "flops": 89773768704,
+          "flops_per_token": 10958712.0,
+          "seconds": 0.060295860981568694,
+          "tokens_per_sec": 135863.3887407983,
+          "peak_vram_mb": 150.3701171875,
+          "error": null
+        },
+        {
+          "length": 13298,
+          "flops": 145728952176,
+          "flops_per_token": 10958712.0,
+          "seconds": 0.10437540201625477,
+          "tokens_per_sec": 127405.49730221929,
+          "peak_vram_mb": 249.20703125,
+          "error": null
+        }
+      ]
+    },
+    "hybrid": {
+      "kwargs": {
+        "checkpoint_chunks": true,
+        "compile_scan": true,
+        "checkpoint": false
+      },
+      "params": 5360091,
+      "results": [
+        {
+          "length": 512,
+          "flops": 5723289600,
+          "flops_per_token": 11178300.0,
+          "seconds": 0.012776566320098937,
+          "tokens_per_sec": 40073.36456232126,
+          "peak_vram_mb": 54.96728515625,
+          "error": null
+        },
+        {
+          "length": 2048,
+          "flops": 22893158400,
+          "flops_per_token": 11178300.0,
+          "seconds": 0.03173804465526094,
+          "tokens_per_sec": 64528.234875380724,
+          "peak_vram_mb": 71.83056640625,
+          "error": null
+        },
+        {
+          "length": 8192,
+          "flops": 91572633600,
+          "flops_per_token": 11178300.0,
+          "seconds": 0.11550178731946896,
+          "tokens_per_sec": 70925.30938366837,
+          "peak_vram_mb": 155.53369140625,
+          "error": null
+        },
+        {
+          "length": 13298,
+          "flops": 148649033400,
+          "flops_per_token": 11178300.0,
+          "seconds": 0.1963096323500698,
+          "tokens_per_sec": 67739.92616055792,
+          "peak_vram_mb": 247.93359375,
+          "error": null
+        }
+      ]
+    }
+  }
+}

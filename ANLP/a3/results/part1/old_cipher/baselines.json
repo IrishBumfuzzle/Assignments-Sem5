@@ -1,0 +1,84 @@
+{
+  "validation": {
+    "all_spaces": {
+      "char_acc": 0.11222728603117936,
+      "word_acc": 0.0,
+      "word_precision": 0.0,
+      "word_recall": 0.0,
+      "word_f1": 0.0,
+      "char_precision": 0.006252319652330979,
+      "char_recall": 0.037037037037037035,
+      "char_f1": 0.010698583311941458,
+      "levenshtein": 750.968777103209,
+      "levenshtein_norm": 0.8877727139688208,
+      "exact_match": 0.0
+    },
+    "position_majority": {
+      "char_acc": 0.19936742552573444,
+      "word_acc": 0.02652957069709294,
+      "word_precision": 0.2390488110137672,
+      "word_recall": 0.003237123536091385,
+      "word_f1": 0.006387746229223103,
+      "char_precision": 0.15652984380770438,
+      "char_recall": 0.03843703437216867,
+      "char_f1": 0.013711427278556983,
+      "levenshtein": 749.1084128360798,
+      "levenshtein_norm": 0.7856910334805682,
+      "exact_match": 0.02168256721595837
+    },
+    "length_template": {
+      "char_acc": 0.18015718625517452,
+      "word_acc": 0.06970782204967213,
+      "word_precision": 0.2931258106355383,
+      "word_recall": 0.0038303137128620577,
+      "word_f1": 0.007561816174256365,
+      "char_precision": 0.13241983443069597,
+      "char_recall": 0.03859288674795855,
+      "char_f1": 0.014158520701924094,
+      "levenshtein": 749.20381613183,
+      "levenshtein_norm": 0.7952058128487768,
+      "exact_match": 0.05897658282740677
+    }
+  },
+  "test": {
+    "all_spaces": {
+      "char_acc": 0.11167333586261635,
+      "word_acc": 0.0,
+      "word_precision": 0.0,
+      "word_recall": 0.0,
+      "word_f1": 0.0,
+      "char_precision": 0.006247313881330303,
+      "char_recall": 0.037037037037037035,
+      "char_f1": 0.010691254030409457,
+      "levenshtein": 739.1289833080425,
+      "levenshtein_norm": 0.8883266641373846,
+      "exact_match": 0.0
+    },
+    "position_majority": {
+      "char_acc": 0.1874281568066653,
+      "word_acc": 0.020595740270572982,
+      "word_precision": 0.23182640144665462,
+      "word_recall": 0.0032214292893758168,
+      "word_f1": 0.006354556494584748,
+      "char_precision": 0.13759249537841003,
+      "char_recall": 0.03833260003535632,
+      "char_f1": 0.013508089729990756,
+      "levenshtein": 737.4059180576631,
+      "levenshtein_norm": 0.7996300495672449,
+      "exact_match": 0.017450682852807285
+    },
+    "length_template": {
+      "char_acc": 0.16919425957060563,
+      "word_acc": 0.05708227262205223,
+      "word_precision": 0.2829069336299592,
+      "word_recall": 0.0038345562368077195,
+      "word_f1": 0.007566554441012114,
+      "char_precision": 0.11763304306342318,
+      "char_recall": 0.038494310128893275,
+      "char_f1": 0.013989484287009512,
+      "levenshtein": 737.4036418816388,
+      "levenshtein_norm": 0.804203718762571,
+      "exact_match": 0.048558421851289835
+    }
+  }
+}

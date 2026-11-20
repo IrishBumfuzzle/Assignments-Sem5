@@ -1,0 +1,13 @@
+{
+  "model": "gcn",
+  "feature": "bert",
+  "seed": 3,
+  "config_hash": "c55a4ab4e5af",
+  "accuracy": 0.9307370622059592,
+  "precision": 0.9248584662892434,
+  "recall": 0.9378914405010439,
+  "f1": 0.9313293599378077,
+  "best_epoch": 29,
+  "val_f1": 0.9340277777777778,
+  "params": 213890
+}

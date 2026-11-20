@@ -1,0 +1,13 @@
+{
+  "model": "sage",
+  "feature": "content",
+  "seed": 2,
+  "config_hash": "c55a4ab4e5af",
+  "accuracy": 0.9001568217459488,
+  "precision": 0.8411921708185054,
+  "recall": 0.9869519832985386,
+  "f1": 0.9082612872238233,
+  "best_epoch": 55,
+  "val_f1": 0.8978930307941653,
+  "params": 152706
+}

@@ -1,0 +1,13 @@
+{
+  "model": "sage",
+  "feature": "spacy",
+  "seed": 3,
+  "config_hash": "c55a4ab4e5af",
+  "accuracy": 0.9566126502875065,
+  "precision": 0.9557291666666666,
+  "recall": 0.9577244258872651,
+  "f1": 0.956725755995829,
+  "best_epoch": 34,
+  "val_f1": 0.9607142857142857,
+  "params": 148866
+}

@@ -1,0 +1,38 @@
+{
+  "task": "real",
+  "model": "hybrid",
+  "kwargs": {
+    "checkpoint_chunks": true,
+    "compile_scan": true,
+    "checkpoint": true
+  },
+  "seed": 1,
+  "bf16": false,
+  "steps": 20000,
+  "real_tokens_total": 297116536,
+  "real_tokens_per_step": 14855.8268,
+  "warmup": 500,
+  "best_step": 20000,
+  "best_metrics": {
+    "char_acc": 0.5375151311529505,
+    "word_acc": 0.3652712786300796,
+    "word_precision": 0.3557283262432155,
+    "word_recall": 0.01369986836827506,
+    "word_f1": 0.026383645403805774,
+    "char_precision": 0.7241257166095993,
+    "char_recall": 0.050733339314610826,
+    "char_f1": 0.037953743809842996,
+    "levenshtein": 738.8612315698178,
+    "levenshtein_norm": 0.4609356240109641,
+    "exact_match": 0.26712922810060713,
+    "char_acc_short": 0.703909653314013,
+    "char_acc_long": 0.17684129053460385
+  },
+  "params": 5360091,
+  "flops_1024": 11446579200,
+  "loss_first": 3.5808386325836183,
+  "loss_last": 2.8352108001708984,
+  "sec_per_step": 1.3088813237226102,
+  "peak_mem_mb": 2612.392578125,
+  "checkpoint": "models/part1/real_hybrid_s1.pt"
+}

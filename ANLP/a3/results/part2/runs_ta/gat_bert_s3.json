@@ -1,0 +1,13 @@
+{
+  "model": "gat",
+  "feature": "bert",
+  "seed": 3,
+  "config_hash": "c55a4ab4e5af",
+  "accuracy": 0.7158912702561422,
+  "precision": 0.6432768752160387,
+  "recall": 0.971294363256785,
+  "f1": 0.7739654813890622,
+  "best_epoch": 60,
+  "val_f1": 0.7858156028368795,
+  "params": 214402
+}

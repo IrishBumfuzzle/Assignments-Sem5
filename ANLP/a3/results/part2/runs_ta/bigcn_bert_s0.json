@@ -1,0 +1,13 @@
+{
+  "model": "bigcn",
+  "feature": "bert",
+  "seed": 0,
+  "config_hash": "c55a4ab4e5af",
+  "accuracy": 0.9354417145844224,
+  "precision": 0.9464954521134297,
+  "recall": 0.923277661795407,
+  "f1": 0.9347424042272127,
+  "best_epoch": 37,
+  "val_f1": 0.9466192170818505,
+  "params": 427522
+}

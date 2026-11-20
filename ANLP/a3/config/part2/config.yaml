@@ -1,0 +1,22 @@
+data_root: data/part2
+dataset: gossipcop
+output_dir: output/part2
+results_dir: results/part2
+seeds: [0, 1, 2, 3, 4]
+comparison:
+  feature: bert
+  models: [root_mlp, gcn, sage, gat, bigcn]
+ablation:
+  model: sage
+  features: [profile, spacy, bert, content]
+wandb_project: anlp-a3-part2
+train:
+  lr: 0.003
+  weight_decay: 0.0005
+  epochs: 60
+  batch_size: 128
+  hidden: 128
+  dropout: 0.5
+  attn_dropout: 0.5
+  gat_heads: 4
+  undirected: true
