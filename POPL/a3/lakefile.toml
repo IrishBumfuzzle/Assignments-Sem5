@@ -1,0 +1,10 @@
+name = "popl-assignment"
+version = "0.1.0"
+defaultTargets = ["popl-assignment"]
+
+[[lean_lib]]
+name = "PoplAssignment"
+
+[[lean_exe]]
+name = "popl-assignment"
+root = "Main"

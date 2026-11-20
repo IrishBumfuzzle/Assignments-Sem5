@@ -1,0 +1,17 @@
+#lang racket
+(require rackunit)
+(provide test)
+
+(define (test insert-interval)
+  (check-equal? (insert-interval '(2 5) '((1 3) (6 9)))
+                '((1 5) (6 9)))
+  (check-equal? (insert-interval '(4 8) '((1 2) (3 5) (6 7) (8 10) (12 16)))
+                '((1 2) (3 10) (12 16)))
+  (check-equal? (insert-interval '(0 1) '())
+                '((0 1)))
+  (check-equal? (insert-interval '(20 30) '((1 2)))
+                '((1 2) (20 30)))
+  (check-equal? (insert-interval '(3 3) '((1 2) (3 5)))
+                '((1 2) (3 5)))
+  (check-equal? (insert-interval '(2 3) '((0 0) (4 4)))
+                '((0 0) (2 3) (4 4))))
