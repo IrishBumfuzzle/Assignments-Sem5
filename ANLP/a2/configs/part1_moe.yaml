@@ -1,0 +1,73 @@
+# Part 1: five FFN variants on vi/ja -> en translation
+# (belumind/en-vi-ja-curated-500k-triplets; each triplet yields vi->en and
+#  ja->en samples, so "30M tokens" ~= 15M pairs).
+#
+# Token budget is the fairness constraint: every variant trains on exactly
+# `data.token_budget` tokens with the same data order/seed.
+
+model:
+  D_model: 512
+  N_ctx: 256              # longest sequence is 255 tokens: zero truncation,
+                           # and half the padding compute of N_ctx=512 (mean
+                           # real length is 40.1, so 512 wasted 92% of every step)
+  n_heads: 8
+  n_layers: 6
+  vocab_size: 32768        # tied embedding + LM head
+  batch_size: 256          # effective batch (sequences) per optimizer step
+  micro_batch_size: 16     # VRAM micro-batch; gradients accumulated 16x to
+                           # the effective 256 (identical dynamics; measured
+                           # peak ~5 GiB for dense / ~6 GiB for the wide
+                           # variant on bf16, fits an 11 GB card)
+  use_amp: false           # fp32. The 2080 Ti is Turing (sm_75) and has NO
+                           # native bf16: torch.cuda.is_bf16_supported(
+                           # including_emulation=False) is False, and measured
+                           # bf16 autocast is 25.3k tok/s vs 34.5k fp32 (-36%).
+                           # Peak 5.95 GiB, still well inside 11 GB.
+  train:
+    lr: 0.008              # AdamW, 1x-Chinchilla lr from Wen et al. (2025) Table 36
+    betas: [0.9, 0.98]
+    eps: 1.0e-20
+    weight_decay: 0.1
+    max_grad_norm: 1.0
+    min_lr_ratio: 0.1      # cosine decay floor (fraction of peak lr)
+    warmup_tokens: 10000000
+
+data:
+  tokenizer_vocab_size: 32768
+  tokenizer_max_rows: null # null = train BPE on the full 446k-row train split
+  token_budget: 145000000   # ~3.95 epochs of the 36.7M-token packed corpus; fits the
+                           # assignment's 3h/run allowance at N_ctx=256
+  pack: true               # dense packed blocks: 100% real tokens vs 15.7%
+                           # with per-sequence padding at N_ctx=256 (mean
+                           # length 40.1), and a real <eos> after every pair
+                           # so the model learns to stop generating.
+  num_workers: 0           # Python 3.14 switched the default multiprocessing
+                           # start method on POSIX from 'fork' to 'forkserver',
+                           # which pickles the Dataset into each worker --
+                           # TokenBank holds an open NpzFile (BufferedReader)
+                           # and is not picklable. Measured cost of 0 workers:
+                           # 3.4 ms collate vs 3802 ms compute per 256x512
+                           # step = 0.09%, i.e. nothing.
+
+moe:
+  balance_coef: 0.01       # Switch-style load-balancing aux loss weight
+
+eval:
+  test_samples: 500        # fixed first-500 test triplets (deterministic)
+  eval_every_tokens: 10000000  # ~15 evals over the larger budget
+  max_new_tokens: 128
+  gen_batch_size: 16
+  nll_batch_size: 32
+
+train:
+  log_every_steps: 20
+
+variants: [dense, moe_top1, moe_top2, moe_shared1_routed1, moe_top2_wide]
+seed: 42
+device: cuda
+output_dir: results/part1
+
+wandb:
+  enabled: true
+  project: anlp-assignment2
+  entity: irishbumfuzzle-team

@@ -1,0 +1,37 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.wandb/
+wandb/
+
+# model weights / large files (assignment: do NOT push these)
+*.pt
+*.pth
+*.bin
+*.safetensors
+checkpoints/
+
+# token banks + cached data (large; rebuilt from HF datasets via main.py)
+*.npz
+results/*/shared/bank_*/
+
+# logs (assignment: do NOT push logfiles)
+*.log
+slurm-logs/
+
+# tiny smoke-test runs (not part of the submission)
+results/smoke_*/
+
+# lock files
+.lock_*
+results/*/*/.lock_*
+results/*/shared/.lock_*
+
+# broken intermediate bank kept for forensics
+results/part1/shared/bank_train.BROKEN-OFFSETS/
+
+*.md
+cluster/
+scripts/

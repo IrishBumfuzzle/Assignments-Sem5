@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrr}
+\toprule
+FFN variant & Total params & Active params & Target ppl & BLEU \\
+\midrule
+1. Dense MLP & 35,658,240 & 35,658,240 & 5.17 & 38.08 \\
+2. MoE 4e, top-1 & 35,670,528 & 26,233,344 & 5.26 & 37.72 \\
+3. MoE 4e, top-2 & 35,670,528 & 29,379,072 & 5.15 & 37.71 \\
+4. 1 shared + 3 routed, top-1 & 35,667,456 & 29,376,000 & 5.14 & \textbf{39.36} \\
+5. MoE 4e, top-2 (wide) & 48,253,440 & 35,670,528 & \textbf{5.11} & 39.07 \\
+\bottomrule
+\end{tabular}

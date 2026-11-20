@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[colorlinks,allcolors=blue!60!black]{hyperref}
+\usepackage{xurl}
+\usepackage{xcolor}
+
+\graphicspath{{figures/}}
+
+% Float-only pages: stack floats from the top instead of spreading them out.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{18pt plus 4pt}
+\makeatother
+
+\title{Assignment 2}
+\author{Ojas Kataria}
+
+\begin{document}
+\maketitle
+
+%======================================================================
+\section{Checkpoints and Logs}
+%======================================================================
+Final checkpoints are on Hugging Face and run logs on WandB
+(\url{https://wandb.ai/irishbumfuzzle-team/anlp-assignment2}); each entry below
+is a link. Task 3 uses the pretrained Pythia-160M and trains nothing.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+\multicolumn{3}{l}{\textbf{Task 1}} \\
+\midrule
+\texttt{dense} & \href{https://huggingface.co/irishbumfuzzle/anlp-a2-p1-lr2p8e-3-dense}{HF} & \href{https://wandb.ai/irishbumfuzzle-team/anlp-assignment2/runs/zskvyqb2}{WandB} \\
+\texttt{moe\_top1} & \href{https://huggingface.co/irishbumfuzzle/anlp-a2-p1-lr2p8e-3-moe-top1}{HF} & \href{https://wandb.ai/irishbumfuzzle-team/anlp-assignment2/runs/3vbi97yw}{WandB} \\
+\texttt{moe\_top2} & \href{https://huggingface.co/irishbumfuzzle/anlp-a2-p1-lr2p8e-3-moe-top2}{HF} & \href{https://wandb.ai/irishbumfuzzle-team/anlp-assignment2/runs/64win0rm}{WandB} \\
+\texttt{moe\_shared1\_routed1} & \href{https://huggingface.co/irishbumfuzzle/anlp-a2-p1-lr2p8e-3-moe-shared1-routed1}{HF} & \href{https://wandb.ai/irishbumfuzzle-team/anlp-assignment2/runs/8fsuned1}{WandB} \\
+\texttt{moe\_top2\_wide} & \href{https://huggingface.co/irishbumfuzzle/anlp-a2-p1-lr2p8e-3-moe-top2-wide}{HF} & \href{https://wandb.ai/irishbumfuzzle-team/anlp-assignment2/runs/lzsq8u96}{WandB} \\
+\bottomrule
+\end{tabular}\qquad
+\begin{tabular}{lll}
+\toprule
+\multicolumn{3}{l}{\textbf{Task 2}} \\
+\midrule
+\texttt{adamw} & \href{https://huggingface.co/irishbumfuzzle/anlp-a2-p2-full-adamw}{HF} & \href{https://wandb.ai/irishbumfuzzle-team/anlp-assignment2/runs/g19sjw73}{WandB} \\
+\texttt{nadamw} & \href{https://huggingface.co/irishbumfuzzle/anlp-a2-p2-full-nadamw}{HF} & \href{https://wandb.ai/irishbumfuzzle-team/anlp-assignment2/runs/8y3dgvig}{WandB} \\
+\texttt{lion} & \href{https://huggingface.co/irishbumfuzzle/anlp-a2-p2-full-lion}{HF} & \href{https://wandb.ai/irishbumfuzzle-team/anlp-assignment2/runs/1vk51719}{WandB} \\
+\texttt{muon} & \href{https://huggingface.co/irishbumfuzzle/anlp-a2-p2-full-muon}{HF} & \href{https://wandb.ai/irishbumfuzzle-team/anlp-assignment2/runs/4p0hybgn}{WandB} \\
+\texttt{sophia} & \href{https://huggingface.co/irishbumfuzzle/anlp-a2-p2-full-sophia}{HF} & \href{https://wandb.ai/irishbumfuzzle-team/anlp-assignment2/runs/883ti4e1}{WandB} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%======================================================================
+\section{Task 1: Mixture of Experts}\label{sec:moe}
+%======================================================================
+
+\subsection{Setup}
+
+All models are 6-layer decoder-only transformers ($d_{\text{model}}=512$, RoPE,
+32k byte-level BPE vocabulary) trained for 145M tokens. Each MoE layer uses a
+linear router with the Switch gate and load-balancing loss
+(coefficient 0.01)~\cite{fedus2021switch}. Variants 2--4 use 4 experts of
+hidden width $D$, so their total FFN parameters equal the dense $4D$ MLP;
+variant 5 uses width $2D$ so its \emph{active} parameters (2 experts) equal
+dense. The router adds the only extra parameters (0.03\%).
+
+\subsection{Results}
+
+\begin{table}[htbp]
+\centering
+\input{tables/part1_variants}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{part1_curves.png}
+\end{figure}
+
+\paragraph{Final quality is nearly flat across variants.} All five models end
+within 0.15 of each other in target perplexity (5.11--5.26, a 3\% spread) and
+within 1.7 BLEU (37.71--39.36). With matched total parameters and a matched
+token budget, swapping the dense FFN for a 4-expert MoE neither helps nor hurts
+much. The differences that do exist line up with parameter counts:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Variant 2 (top-1)} is the weakest on perplexity (5.26). It has the
+fewest active parameters (26.2M, 26\% below dense): every token gets one
+expert of width $D$, a quarter of the dense FFN.
+\item \textbf{Variant 5 (wide top-2)} has the best perplexity (5.11). It matches
+the dense model on \emph{active} parameters but holds $1.35\times$ the total
+(48.3M), so it buys extra capacity at no extra per-token compute. This is the
+standard argument for MoE, and it is the only variant where it applies, since
+it is the only one with more total parameters than dense.
+\item \textbf{Variant 4 (shared + routed)} has the best BLEU (39.36) and
+perplexity on par with dense (5.14 vs 5.17) while activating 18\% fewer
+parameters (29.4M vs 35.7M).
+\item \textbf{Variants 3 and 4} activate the same number of parameters
+(29{,}379{,}072 vs 29{,}376{,}000) and reach the same perplexity (5.15 vs
+5.14). Variant 4 is 1.65 BLEU ahead, which is within the 2--5-point swing
+that BLEU shows between consecutive evaluations of the same run, so it is not significant.
+\end{itemize}
+So at fixed total parameters, the MoE variants match the dense model on
+quality while spending 18--26\% fewer FLOPs on the FFN per token.
+
+\paragraph{Training dynamics.} The variants differ far more early in training
+than at the end. The dense model and variant 4 leave the initial plateau
+first, while the fully routed variants lag by several million tokens. This
+follows from \emph{gradient coverage}: a routed expert is updated on only
+about $k/n$ of tokens, whereas the dense FFN and the shared expert see every
+token, so they learn the source-to-target alignment sooner. By $\sim$70M
+tokens every expert has seen enough data and the curves run parallel to the
+end. (Intermediate BLEU points used an earlier prompt format and read low;
+only the final checkpoints were re-scored.)
+
+\subsection{Expert utilisation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{part1_heatmaps.png}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\input{tables/part1_specialisation}
+\end{table}
+
+The routing statistics (per-layer $\mathrm{KL}(p_{\text{vi}}\,\|\,p_{\text{ja}})$
+between the two languages' expert-usage distributions, and routing entropy as a
+percentage of $\log 4$) show two separate things: how evenly the load is spread
+overall, and whether the two languages are routed differently.
+
+\paragraph{Aggregate load is near-uniform.} Expert entropy is 99.1--99.5\% of
+$\log 4$ for the three fully routed variants, so no expert is starved or
+monopolised. This is the balance loss working: the layer-averaged
+$L_{\text{bal}}$ ends training at about 1.03, against an ideal of 1.0 and the
+3--4 that total collapse onto one expert would give. Variant 4's 89.6\% is
+\emph{structural}, not a balancing failure. With one shared and one routed
+expert active, the shared expert receives exactly half of all
+$(\text{token},\text{slot})$ assignments by construction (the constant 0.50
+column in its heatmap). The other half is spread over three routed experts,
+and that half is balanced.
+
+\paragraph{Language specialisation.} Balanced load in aggregate does not mean
+every token is routed the same way: the two languages can split the experts
+between them and still give a uniform total. This is clearest in
+\textbf{variant 2 (top-1)}, where the last layer gives each language an almost
+private expert, and a weaker split appears at layer 3. In the other variants
+specialisation is much weaker: variant 5 splits mildly at the first and last
+layers, variant 3 at layer 4, and variant 4 is nearly language-agnostic
+throughout.
+
+Specialisation thus depends on how much freedom the router has.
+Under top-1 with no shared expert, each token gets exactly one expert, so the
+only way for a layer to process the two languages differently is to send them
+to different experts. With two active experts or an always-on shared expert,
+each token already gets a mixture of computation, which lowers the pressure to
+separate the languages, and the balance loss pushes against any split that is
+not worth it. Where splits do appear, they are at the two ends of the network.
+At the first layer the inputs share almost no subwords (Latin script vs
+kana/kanji), so a lexical split is cheap. At the last layer the residual
+stream is being turned into English, and the needed transformations differ
+(Japanese is verb-final and drops subjects; Vietnamese has English-like word
+order). The middle layers are routed almost identically for both languages.
+
+%======================================================================
+\section{Task 2: Optimizers}\label{sec:opt}
+%======================================================================
+
+\subsection{Setup}
+
+AdamW, NAdamW, Lion~\cite{chen2023lion}, Muon~\cite{jordan2024muon} (with an AdamW
+fallback for embeddings and norms) and, as the bonus, Sophia-H~\cite{liu2023sophia}
+are implemented on top of \texttt{torch.optim.Optimizer} only. Each trains the
+dense Task~1 model for one pass over the full corpus (38.99M tokens), batch 32
+(Sophia: 8), using the hyperparameters of Wen et al.~\cite{wen2025optimizers} with
+learning rates rescaled by $1/\sqrt{8}$ ($1/\sqrt{32}$ for Sophia) for the
+smaller batch.
+
+\begin{table}[htbp]
+\centering
+\input{tables/part2_final}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{part2_full_overlay.png}
+\end{figure}
+
+\subsection{Results}
+
+\paragraph{Ranking.} By final validation loss the order is Muon (3.804) $<$
+NAdamW (3.899) $<$ AdamW (3.952) $<$ Lion (3.966) $<$ Sophia (4.149). This
+matches the qualitative picture in Wen et al.~\cite{wen2025optimizers} at small
+scale: the matrix-based optimizer leads, the Adam-family variants are close
+together, and the gains over a well-tuned AdamW are modest.
+
+\paragraph{Training dynamics.} At the $0.1\times$ checkpoints:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Muon} leads at every evaluation. Its lead over AdamW is largest
+early (0.28 nats at $0.1\times$: 5.26 vs 5.54; 0.48 at $0.2\times$) and
+narrows steadily to 0.15 at $1\times$. Orthogonalising the momentum gives
+every hidden-matrix update a controlled spectral norm and equalises progress
+across singular directions. That matters most early, when the gradient is
+dominated by a few directions and Adam's per-coordinate second-moment estimate
+is still noisy. As Adam's preconditioner matures, the gap shrinks.
+\item \textbf{NAdamW} is ahead of AdamW at every evaluation (by 0.09 nats at
+$0.1\times$ and 0.05 at $1\times$). The Nesterov look-ahead uses the
+momentum one step ahead, which acts as a slightly larger effective
+step in consistent directions. Its higher $\beta_1 = 0.95$ (vs 0.9) also
+contributes, so the two effects cannot be separated here.
+\item \textbf{Lion} starts behind AdamW (5.64 vs 5.54 at $0.1\times$) but
+closes almost all of the gap (3.966 vs 3.952 at $1\times$). Its sign update
+moves every coordinate by exactly $\eta$, so it depends heavily on the
+learning rate and schedule. A rescaled rather than tuned $\eta$ is a likely
+reason for the slow start. Lion achieves this with \emph{half} of AdamW's
+optimizer state (one buffer instead of two).
+\item \textbf{Sophia} falls behind between $0.2\times$ and $0.4\times$ (5.30,
+5.12, 5.01 against AdamW's 5.23, 4.87, 4.65), then descends at a similar rate
+to the others for the rest of training, ending 0.20 nats behind AdamW. It runs
+$4\times$ as many steps on $4\times$ smaller batches. Its long 40\% warmup,
+together with the update clip at $\pm1$, which makes the step sign-like in
+directions where the Hessian estimate is small, explains the slow middle phase.
+It is still clearly descending at $1\times$, so it is the optimizer most likely
+to gain from a longer budget or a tuned $\gamma$.
+\end{itemize}
+
+\paragraph{Throughput.} The three element-wise optimizers run at
+32.1--32.5k tok/s. Muon costs 5\% more time per step (30.7k tok/s) for its five
+Newton--Schulz iterations per hidden matrix, which its loss advantage easily
+repays: Muon at $0.8\times$ (3.893 nats) is already better than AdamW at
+$1\times$. Sophia is the slowest (21.0k tok/s), because every step pays for a
+double backward pass on a batch of only 8, plus a Hessian probe every fifth
+step.
+
+\paragraph{BLEU.} BLEU scores a 128-token greedy continuation of a document's
+first chunk against the human-written second chunk. All values rise from
+$\sim$0 to 2.5--2.8 over training, tracking the fall in loss, but the curves
+are noisy (consecutive evaluations of the same run differ by up to 0.7 because
+of the 100-document evaluation set), and the final spread between the four main
+optimizers (2.61--2.82) is smaller than this noise. Lion and Muon tie on final
+BLEU (2.82) despite a 0.16-nat loss gap. The optimizers are therefore ranked by
+validation loss, with BLEU only confirming the broad trend: every
+optimizer improves steadily, and Sophia ends lowest (2.54).
+
+
+%======================================================================
+\section{Task 3: Decoding Strategies}\label{sec:decoding}
+%======================================================================
+
+All strategies are implemented on \texttt{model.forward()} with a KV cache
+(no \texttt{model.generate()}) and evaluated with Pythia-160M on 1000
+ROCStories test stories, generating 96 tokens from the first sentence. Beam
+search with $w=1$ reproduces greedy exactly on all 1000 stories.
+
+\paragraph{Metrics.} P/R/F1/Acc are bag-of-token overlap with the reference
+(Acc is the Jaccard index), Sent.cov is in-order coverage of its first sentence,
+and Self-ppl is the model's perplexity on its own output.
+
+\begin{table}[htbp]
+\centering
+\input{tables/part3_strategies}
+\end{table}
+
+The two families separate cleanly, and in opposite directions.
+
+Beam search does exactly what it is designed to do: as width grows from 1 to 4,
+self-perplexity falls monotonically (1.87, 1.72, 1.65), confirming it finds
+successively higher-likelihood continuations. Agreement with the human
+reference falls at the same time: $F_1$ drops from 0.0963 to 0.0770 and
+first-sentence coverage from 0.171 to 0.134. Searching harder for the mode of
+the distribution moves the output \emph{away} from what a person actually
+wrote.
+
+The sampling methods invert this. Top-$k$ with $k=20$ reaches $F_1 = 0.1723$,
+79\% above greedy, at a self-perplexity of 9.74, more than five times beam
+search's. Increasing $k$ to 50 and 100, or $p$ from 0.8 to 0.99, monotonically
+raises self-perplexity (9.74 $\to$ 16.87; 13.95 $\to$ 52.31) and monotonically
+lowers $F_1$ (0.1723 $\to$ 0.1664; 0.1632 $\to$ 0.1491). Within the sampling
+family the best setting is at the conservative end of the swept range.
+
+This is the likelihood--quality gap described by
+Holtzman et al.~\cite{holtzman2020nucleus}. Maximum-likelihood decoding of a
+model trained by maximum likelihood concentrates on a small, highly probable,
+low-entropy region of the output space, which for an open-ended continuation
+task means generic and repetitive text; human text is not the mode of the
+distribution and is substantially higher-entropy than the mode. Sampling
+restores that entropy, and truncating the tail (a $k$ or $p$ cutoff) removes
+the low-probability tokens that would otherwise derail the generation.
+
+\subsection{Analysis of the generations}
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.13\textwidth}p{0.83\textwidth}@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Prompt:} \emph{Jimmy had never played football before.}} \\
+\multicolumn{2}{@{}p{0.97\textwidth}@{}}{\textbf{Reference:} He was finally old enough for flag football. He got out on the field, excited to play. He threw the ball to his friend running down the field. He caught it and scored a touchdown.} \\
+\midrule
+Greedy, beam 1 & ``I was a little bit of a kid,'' he said. ``I was a little bit of a kid. I was a little bit of a kid. I was a little bit of a kid. \ldots\ (repeats to the token limit) \\
+Beam 2 & ``He was a great player,'' said the former England captain. ``He was a great player. He was a great player. He was a great player. \ldots \\
+Beam 4 & ``He was a good player, but he wasn't a good player. He wasn't a good player. He wasn't a good player. \ldots \\
+Top-$k$ 20 & ``I was always the one to start the game,'' he said. ``The other day, I was playing my best football, and we had a lot of great players on the floor. We were always the ones who would play. But there was also a big club, too. \ldots \\
+Top-$k$ 100 & A bit too early (like many of your senior figures) he managed to find not only the game but the training space, as well as the equipment, the players, their clubs, and the coaches who came here to share with you as well. \ldots \\
+Top-$p$ 0.8 & His early days in Mexico are spent in a camp with other South American youth types, with the Queta Coyotes, for the Red Sox. Fleming and the Orioles are playing the final game at Wrigley Field. \ldots \\
+Top-$p$ 0.99 & Your co-teacher won't give up on your toys. Every turtle in the dining hall will squeeze into the corner and put the newly delivered serving potcakes on your tag. No wonder it's a rocks turn?'' \ldots \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\input{tables/part3_repetition}
+\end{table}
+
+The sample generations show the behaviour the metrics summarise, and the
+repetition statistics (Rep-4: fraction of repeated word 4-grams; Distinct-2:
+unique bigrams over all bigrams, over 20 saved generations per strategy) show
+that it is systematic rather than specific to this prompt.
+
+\paragraph{Greedy and beam search collapse into loops.} Most generations from
+all four deterministic configurations lock into a short repeated sentence
+within the first one or two clauses and stay there until the 96-token limit:
+about 69\%
+of their 4-grams are repeats, and only a quarter of their bigrams are
+distinct. Once a sentence has been generated, repeating it is the
+highest-probability continuation, and each repetition makes the next one
+more likely. This is the self-reinforcing loop that Holtzman et
+al.~\cite{holtzman2020nucleus} describe, and it is why these strategies reach
+self-perplexities below 2. Wider beams do not escape it. Beam 4 finds a
+slightly more probable loop (``He wasn't a good player.'') than greedy, but
+it is still a loop, and its repetition rate is no lower. The content also
+drifts away from the story: the outputs are in the register of news quotes
+(``said the former England captain''), which is common in Pythia's
+pretraining data, not the simple narrative style of ROCStories. Greedy opens
+17 of the 20 saved generations with a quotation, and beam 4 opens 16. Sampling
+does so in only 2--4 of 20: an opening quote mark is the single most likely
+token, but it is far from the majority of the probability mass. Some
+deterministic outputs avoid the loop only by ending immediately after one
+quoted line (``I'm sorry,'' he says.).
+
+\paragraph{Sampling removes the loops, and $k$ or $p$ controls coherence.}
+Every sampling configuration has essentially no repeated 4-grams and over
+95\% distinct bigrams. Within the sampling family, the truncation level sets
+how far the text wanders. Top-$k$ 20 stays on topic (football, players, the
+game) and is locally grammatical, although it still does not tell the story
+in the reference. As $k$ grows to 100, or $p$ to 0.99, the low-probability
+tail is admitted and the text drifts: top-$p$ 0.8 has already moved from
+football to baseball teams, and top-$p$ 0.99 produces fluent-sounding
+nonsense (``serving potcakes'', ``a rocks turn''). This matches the
+monotone decline in $F_1$ and sentence coverage across $k$ and $p$. In the samples the best balance is at the
+conservative end: top-$k$ 20 or top-$p$ 0.8.
+
+\paragraph{None of the strategies writes a ROCStories ending.} Pythia-160M is
+a base model that has never seen the task format, so even the best samples
+continue the prompt as a generic web document rather than as a five-sentence
+story. The differences between strategies are about how the same
+distribution is searched, not about whether the model understands the task.
+This is also why every $F_1$ score stays below 0.18.
+
+\subsection{Beam search cost}
+
+\begin{table}[htbp]
+\centering
+\input{tables/part3_timing}
+\end{table}
+
+\paragraph{Asymptotic cost.} At each of the $T$ decoding steps, a batch of $B$
+examples with beam width $w$ carries $Bw$ live hypotheses. Per example, three
+costs scale with $w$. The cached forward pass processes one new token for each
+of the $w$ hypotheses. That costs $O(P)$ per hypothesis for the weight
+matrices, where $P$ is the parameter count including the $|V| \times d$
+output projection, plus $O(n_\ell L d)$ for attention over the $L$ cached
+positions in each of the $n_\ell$ layers. Selecting the best $w$ of the
+$w|V|$ expansions costs $O(w|V|)$ with a partial sort. Reordering the KV cache
+to follow the surviving beams costs $O(w\, n_\ell L d)$. Summing over $T$
+steps, the cost per example is
+\begin{equation}
+\mathcal{O}\big(T \cdot w \cdot (P + n_\ell L d)\big) ,
+\end{equation}
+where the $O(w|V|)$ selection term is absorbed into $P$, since
+$P \geq |V| d$. This is \textbf{linear in the beam width}, with memory also
+$O(w\, n_\ell L d)$ because the cache is replicated per beam. Greedy decoding
+is the $w=1$ case.
+
+\paragraph{Measured cost.} The timings (100 prompts, median of 3 passes)
+confirm the linear dependence, plus a constant overhead. Going from $w=1$ to $w=2$ adds 0.026
+s/story and going from $w=2$ to $w=4$ adds 0.056 s/story, i.e.\ about 0.028 s
+per extra beam in both intervals. The measurements therefore fit
+\begin{equation}
+t(w) \approx 0.035 + 0.028\,w \ \text{s/story}
+\end{equation}
+to within 2\% at all three widths. The intercept is the part of each decoding
+step that does not grow with $w$: kernel launches, Python control flow, and the
+prompt prefill, which is done once before the prompt's cache is replicated
+across beams. Because of this intercept, quadrupling the width costs
+$2.29\times$ rather than $4\times$ at this scale (and $w=2$ costs
+$1.41\times$). As $w$ grows the linear term dominates and the ratio tends to
+$w$. A 160M-parameter model decoding $Bw = 32$--128 rows per step is also far
+from saturating the GPU, so the per-beam slope is itself smaller than
+FLOP-proportional; with a larger model or batch the measured cost would move
+closer to the $O(T\,w\,(P + n_\ell L d))$ bound.
+
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

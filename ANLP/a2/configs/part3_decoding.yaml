@@ -1,0 +1,28 @@
+# Part 3: decoding strategies on Pythia-160M + ROCStories (test split).
+model:
+  model_id: EleutherAI/pythia-160m
+
+data:
+  n_samples: 1000          # first 1000 test stories (deterministic, file order)
+  max_new_tokens: 96       # 4-5 sentences' worth
+  batch_size: 32
+  temperature: 1.0
+  length_penalty: 0.0      # beam length penalty exponent; 0 = none
+  sample_k: 20             # stories written to samples_*.txt
+
+strategies:
+  beam_widths: [1, 2, 4]
+  topk_values: [20, 50, 100]
+  topp_values: [0.8, 0.9, 0.95, 0.99]
+
+timing:
+  beam_widths: [1, 2, 4]
+  n_prompts: 100
+  warmup: 5
+  repeats: 3
+  reuse_existing: true     # keep beam_timing.csv from the 2080 Ti run; timing
+                           # is hardware-specific (set false to re-measure)
+
+seed: 0                    # per-strategy seed = seed + strategy index
+output_dir: results/part3
+device: cuda

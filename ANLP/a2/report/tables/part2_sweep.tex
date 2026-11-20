@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{2}{c}{Batch 256 (75 steps)} & \multicolumn{2}{c}{Batch 32 (593 steps)} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Optimizer & Val loss & BLEU & Val loss & BLEU & $\Delta$ val \\
+\midrule
+Muon & 5.5163 & 0.1241 & 5.1650 & 0.1975 & -0.351 \\
+NAdamW & 7.0466 & 0.0026 & 5.2097 & 0.2087 & -1.837 \\
+AdamW & 7.0291 & 0.0026 & 5.2732 & 0.1890 & -1.756 \\
+Lion & 6.9477 & 0.0038 & 5.4510 & 0.1720 & -1.497 \\
+Sophia & 6.6048 & 0.0588 & 6.6048 & 0.0588 & +0.000 \\
+\bottomrule
+\end{tabular}

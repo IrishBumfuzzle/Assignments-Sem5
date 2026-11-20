@@ -1,3 +1,9 @@
 [submodule "ANLP/project"]
 	path = ANLP/project
 	url = git@github.com:abhirajratna/ANLP-Project.git
+[submodule "ANLP/a2"]
+	path = ANLP/a2
+	url = ssh://git@code.iiit.ac.in/advanced-nlp/m26-assignment2-ojas.kataria.git
+[submodule "ANLP/a3"]
+	path = ANLP/a3
+	url = ssh://git@code.iiit.ac.in/advanced-nlp/m26-assignment3-ojas.kataria.git

@@ -1,0 +1,101 @@
+# Part 2: optimizer comparison, NTP pretraining on HAP-E (browndw/human-ai-parallel-corpus).
+#
+# - Same dense ~50M model, same data order (fixed seed), same token budget
+#   (= the whole train bank, i.e. 1x the dataset per the assignment) for every
+#   optimizer; only the optimizer + its tuned hyperparameters change.
+# - LR schedule: linear warmup + linear decay to 0 (assignment requires
+#   constant or linear). Warmup is a fraction of total steps, scaled from the
+#   benchmark paper's step-based warmups (BSZ=128 seq x ~2048 ctx).
+# - Per-optimizer hyperparameters: best 130M / 1x-Chinchilla settings from
+#   Wen et al. (2025), Appendix C Tables 36 (AdamW), 47 (NadamW), 59 (Lion),
+#   82 (Muon), 94 (Sophia). Sophia uses Algorithm 4 (Sophia-H, k=5).
+# - All optimizers except Sophia embed the global-norm clipping (gnorm) of the
+#   paper's algorithms; Sophia (Algorithm 4) lists none.
+
+model:
+  D_model: 512
+  N_ctx: 512
+  n_heads: 8
+  n_layers: 6
+  vocab_size: 32768
+  batch_size: 256          # effective batch (sequences) per optimizer step
+                           # (accumulated over micro-batches below; same
+                           # effective batch as the original design)
+  micro_batch_size: 16     # VRAM micro-batch (measured peak ~5 GiB at bf16)
+  use_amp: false           # fp32 -- bf16 is emulated (slower) on the 2080 Ti's
+                           # Turing cores; see configs/part1_moe.yaml.
+
+data:
+  max_docs: null           # all ~8290 base docs (~25k train after 5% eval split)
+  include_llm: false        # human subset only (chunk_1 + chunk_2): ~1/4 of the corpus
+  eval_frac: 0.05
+  tokenizer_vocab_size: 32768
+
+eval:
+  bleu_samples: 100        # first 100 eval docs: prompt=chunk_1, ref=chunk_2
+  eval_every_frac: 0.1     # eval at 10% intervals of the token budget
+  max_new_tokens: 128
+
+train:
+  log_every_steps: 25
+
+# optimizers_to_run: [adamw, nadamw, lion, muon, sophia]   # optional; default = all
+optimizers:
+  adamw:
+    lr: 0.008
+    betas: [0.9, 0.98]
+    eps: 1.0e-20
+    weight_decay: 0.1
+    gnorm: 1.0
+    warmup_frac: 0.2
+  nadamw:
+    lr: 0.008
+    betas: [0.95, 0.98]
+    eps: 1.0e-25
+    weight_decay: 0.1
+    gnorm: 1.0
+    warmup_frac: 0.2
+  lion:
+    lr: 0.002
+    betas: [0.9, 0.95]
+    weight_decay: 0.7
+    gnorm: 1.0
+    warmup_frac: 0.2
+  muon:
+    lr: 0.016              # Muon (Newton-Schulz) path
+    beta: 0.95
+    eps: 1.0e-5
+    ns_steps: 5
+    weight_decay: 0.1
+    gnorm: 1.0
+    lr_adam: 0.0032        # AdamW path (embedding/head/norms)
+    betas: [0.8, 0.98]
+    eps_adam: 1.0e-15
+    weight_decay_adam: 0.1
+    warmup_frac: 0.0
+  sophia:
+    lr: 0.004
+    betas: [0.95, 0.9]     # (b1 momentum, b2 hessian-diagonal EMA)
+    gamma: 0.0125
+    eps: 1.0e-7
+    weight_decay: 0.0
+    hvp_every: 5           # k in Algorithm 4
+    # Sophia cannot be gradient-accumulated: its double-backward HVP graph
+    # spans the whole step batch. Measured (this repo, bf16): double-backward
+    # peaks at 1.95x a normal step -> 16x512 ~= 9.6 GiB (fits 11 GB with only
+    # ~1 GiB to spare), 8x512 ~= 5.8 GiB (safe). Total compute is the same
+    # either way (more, cheaper steps). Bump to 16 only if you accept the
+    # fragmentation risk on an 11 GB card.
+    # Token budget is identical for all optimizers (the fairness constraint);
+    # Sophia just takes more, smaller steps. State this in the report.
+    batch_size: 8
+    warmup_frac: 0.4
+
+seed: 42
+device: cuda
+output_dir: results/part2
+
+wandb:
+  enabled: true
+  project: anlp-assignment2
+  entity: irishbumfuzzle-team

@@ -1,0 +1,89 @@
+# Part 2 on the FULL corpus: every row of browndw/human-ai-parallel-corpus
+# (human chunks + all LLM continuations), so 1x is the whole dataset rather
+# than the human subset used in results/part2_b32. Batch 32 as before; the
+# paper's LRs (tuned at a 262k-token step) are rescaled by 1/sqrt(8).
+# Sophia keeps batch 8 (HVP memory) -- 32x below the batch-256 setting -- so
+# its lr is rescaled by 1/sqrt(32): at the unscaled 0.004 its clipped,
+# sign-like update stalled at loss ~6.8 (results/part2_b32/sophia).
+model:
+  D_model: 512
+  N_ctx: 512
+  n_heads: 8
+  n_layers: 6
+  vocab_size: 32768
+  batch_size: 32
+  micro_batch_size: 16
+  use_amp: false
+data:
+  max_docs: null
+  include_llm: true         # every row: human text + LLM continuations
+  doc_eos: true             # <eos> after every document in the packed banks
+  eval_frac: 0.05
+  tokenizer_vocab_size: 32768
+eval:
+  bleu_samples: 100
+  eval_every_frac: 0.1
+  max_new_tokens: 128
+train:
+  log_every_steps: 25
+optimizers:
+  adamw:
+    lr: 0.00282843
+    betas:
+    - 0.9
+    - 0.98
+    eps: 1.0e-20
+    weight_decay: 0.1
+    gnorm: 1.0
+    warmup_frac: 0.2
+  nadamw:
+    lr: 0.00282843
+    betas:
+    - 0.95
+    - 0.98
+    eps: 1.0e-25
+    weight_decay: 0.1
+    gnorm: 1.0
+    warmup_frac: 0.2
+  lion:
+    lr: 0.00070711
+    betas:
+    - 0.9
+    - 0.95
+    weight_decay: 0.7
+    gnorm: 1.0
+    warmup_frac: 0.2
+  muon:
+    lr: 0.00565685
+    beta: 0.95
+    eps: 1.0e-05
+    ns_steps: 5
+    weight_decay: 0.1
+    gnorm: 1.0
+    lr_adam: 0.00113137
+    betas:
+    - 0.8
+    - 0.98
+    eps_adam: 1.0e-15
+    weight_decay_adam: 0.1
+    warmup_frac: 0.0
+  sophia:
+    lr: 0.00070711
+    betas:
+    - 0.95
+    - 0.9
+    gamma: 0.0125
+    eps: 1.0e-07
+    weight_decay: 0.0
+    hvp_every: 5
+    batch_size: 8
+    warmup_frac: 0.4
+seed: 42
+device: cuda
+output_dir: results/part2_full
+wandb:
+  enabled: true
+  project: anlp-assignment2
+  entity: irishbumfuzzle-team
+  run_prefix: p2-full
+  tags: [full-corpus, batch-32, final]

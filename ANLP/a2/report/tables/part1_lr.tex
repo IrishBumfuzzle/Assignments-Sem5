@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{lr $8\times10^{-3}$} & \multicolumn{2}{c}{lr $2.8\times10^{-3}$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+FFN variant & Target ppl & BLEU & Target ppl & BLEU \\
+\midrule
+1. Dense MLP & 13.96 & 23.77 & 5.17 & 38.08 \\
+2. MoE 4e, top-1 & 32.12 & 13.62 & 5.26 & 37.72 \\
+3. MoE 4e, top-2 & 19.65 & 17.95 & 5.15 & 37.71 \\
+4. 1 shared + 3 routed, top-1 & 6.50 & 33.08 & 5.14 & 39.36 \\
+5. MoE 4e, top-2 (wide) & 21.08 & 16.68 & 5.11 & 39.07 \\
+\bottomrule
+\end{tabular}
