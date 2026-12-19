@@ -1,0 +1,103 @@
+% Problem statement and approach: brief technique-based inoculation study
+% Source: inoculation-problem-approach.odt (edited). Compiles with pdflatex or tectonic.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={Does Inoculation Improve Detection, or Just Induce Distrust?}]{hyperref}
+
+% Base typography: 11pt body on 13.5pt leading
+\renewcommand{\normalsize}{\fontsize{11}{13.5}\selectfont}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt plus 0.3pt}
+\widowpenalty=10000
+\clubpenalty=10000
+
+% Section headings (unnumbered, bold)
+\newcommand{\msection}[1]{%
+  \par\vspace{6pt plus 1pt}%
+  \noindent{\fontsize{11}{13}\selectfont\textbf{#1}}%
+  \par\nopagebreak\vspace{1.5pt}\nopagebreak}
+\newcommand{\msubsection}[1]{%
+  \par\vspace{3pt plus 1pt}%
+  \noindent{\textbf{#1}}%
+  \par\nopagebreak\vspace{1pt}\nopagebreak}
+
+% Hanging-indent item (Procedure)
+\newcommand{\itemline}[2]{%
+  \par\noindent\hangindent=1.4em\hangafter=1\textbf{#1.}\hspace{0.5em}#2\par}
+
+\begin{document}
+\normalsize
+
+\begin{center}
+  {\fontsize{13}{16}\selectfont\textbf{Does Inoculation Improve Detection, or Just Induce Distrust?}}
+\end{center}
+\vspace{3pt}
+
+\msection{1. Problem Statement}
+
+Most prebunking studies --- interventions that train people to resist online manipulation --- judge success in one way: do treated participants rate manipulative content as less trustworthy than untreated ones do? A person better at spotting manipulation and a person simply more distrustful of all content will both give lower ratings. The first is a gain in discriminative ability; the second is a redistribution of errors --- fewer misses of manipulation, bought with more false accusations against credible journalism. At scale that is a cost, not a benefit: generalized distrust of media is itself part of the problem.
+
+In signal-detection terms, judging content depends on two separable things: sensitivity ($d'$) --- how well a person extracts evidence about whether a post is manipulated --- and criterion ($c$) --- how much evidence a person demands before calling it manipulative. Most prebunking evaluations report a mixture of the two, so the field's headline finding --- that inoculation builds resistance --- is just as consistent with the intervention having taught nothing and merely made people more suspicious.
+
+\textbf{This project asks whether a brief technique-based inoculation improves sensitivity to manipulation techniques, shifts the decision threshold, or both --- and whether it improves metacognitive access to one's own accuracy.}
+
+The metacognitive question is the second contribution. Spotting manipulation in the wild requires not only being right but knowing when one is likely to be wrong --- that determines whether a person checks before sharing --- and without insight into one's own accuracy, verification effort cannot be allocated efficiently. ``Meta-$d'$'' measures this insight in the same units as $d'$, so the ratio meta-$d'$/($d'$) indexes metacognitive efficiency independently of raw performance. To our knowledge, no prebunking study has estimated it.
+
+\msubsection{Hypotheses}
+
+\textbf{H1 (sensitivity).} Inoculation improves sensitivity ($d'$) from pre- to post-test more than control does.
+
+\textbf{H2 (criterion).} Inoculation shifts the criterion toward a more conservative threshold --- a greater willingness to label content manipulative --- independent of any change in sensitivity.
+
+H3 and H4 are exploratory because the data size will be too less for a very good analysis.
+
+\textbf{H3 (metacognition, exploratory).} Inoculation improves metacognitive efficiency (meta-$d'$/($d'$)). Directional only.
+
+\textbf{H4 (moderation, exploratory).} Higher baseline sensitivity predicts smaller treatment gain --- diminishing returns for people already good at detection.
+
+\msection{2. Approach}
+
+\msubsection{Design}
+
+Two conditions (inoculation vs.\ control) between subjects; pre and post testing within subjects. We split the group with half being the control and other half being treated. Two matched item sets (A and B) are counterbalanced across pre- and post-test (four routing paths), separating practice and item-difficulty from treatment effects.
+
+\msubsection{Materials}
+
+\textbf{Item bank.} Forty short social-media-format posts --- twenty manipulated, twenty legitimate --- split into two matched sets. Each manipulated item instantiates one technique --- emotional or outrage language, false dichotomy, scapegoating, incoherence, or impersonation of a credible source --- four per technique, balanced across sets.
+
+Legitimate items are real reporting, opinion, and advocacy, matched on topic, length, and emotional intensity.
+
+Political content is balanced across left-coded, right-coded, and non-political topics, so criterion shifts by political congeniality can be tested.
+
+\textbf{Intervention.} One technique-based inoculation video of roughly 90 seconds (the Inoculation Science video series is suitable for this); the control group receives a neutral video matched in length and production style. Both are followed by a three-question content check.
+
+\msubsection{Procedure}
+
+\itemline{1}{Consent, demographics, political self-placement (1--7)}
+\itemline{2}{Assignment digit; routing.}
+\itemline{3}{Pre-test: twenty posts, each rated ``Does this post use a manipulation technique?'' with a 1--6 confidence rating.}
+\itemline{4}{Intervention or control video, then content check.}
+\itemline{5}{Post-test: the other twenty posts, same format.}
+\itemline{6}{Transfer item: open-ended prompt on what, if anything, made the last post they saw suspicious; coded for spontaneous technique mentions.}
+
+Total time about 12--14 minutes; longer times may face dropout by participants.
+
+\msubsection{Measures}
+
+For each participant and block we compute hit rate (manipulated items correctly identified) and false-alarm rate (legitimate items incorrectly flagged), and derive two standard indices: sensitivity ($d'$), high when hits are high and false alarms low, and criterion ($c$), more conservative when a person flags more content overall. With ten trials of each type per block, extreme response rates are common, so we apply the standard correction that prevents 0\% and 100\% rates before transformation, uniformly for all participants.
+
+Confidence ratings give type-2 hit and false-alarm rates at each confidence level, from which meta-$d'$ is estimated by maximum-likelihood.
+
+\msubsection{Analysis}
+
+Primary: two 2 (condition) $\times$ 2 (time) mixed ANOVAs, one on $d'$ and one on $c$; the condition-by-time interaction is the test in each case.
+
+Secondary: a hierarchical Bayesian model of metacognitive efficiency across condition and time; a regression of treatment gain on baseline sensitivity (H4); and a three-way test of whether criterion shifts depend on political congeniality, within politically classified items.
+
+Exploratory: A description of sensitivity by manipulation technique.
+
+\end{document}

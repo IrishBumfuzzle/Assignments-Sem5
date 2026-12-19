@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[deckbar, width=\columnwidth, height=5cm, bar width=14pt, ymin=0, ymax=100,
+  symbolic x coords={Before the card,After the card}, xtick=data, enlarge x limits=0.35,
+  ytick={0,20,40,60,80,100}, yticklabel={\pgfmathprintnumber{\tick}\%},
+  nodes near coords={\pgfmathprintnumber{\pgfplotspointmeta}\%},
+  legend columns=3, legend style={at={(0.5,1.03)}, anchor=south, draw=none, fill=none, font=\scriptsize}]
+\addplot[fill=slate, draw=none] coordinates {(Before the card,67) (After the card,65)};
+\addplot[fill=redA, draw=none] coordinates {(Before the card,53) (After the card,41)};
+\addplot[fill=greenB, draw=none] coordinates {(Before the card,60) (After the card,52)};
+\legend{Control, Arm A (red flags), Arm B (red + green)}
+\end{axis}
+\end{tikzpicture}

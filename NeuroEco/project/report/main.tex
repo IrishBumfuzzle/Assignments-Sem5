@@ -1,0 +1,323 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{slate}{HTML}{64748B}
+\definecolor{redA}{HTML}{DC2626}
+\definecolor{greenB}{HTML}{059669}
+\definecolor{bgc}{HTML}{FAFAFA}
+\definecolor{gridc}{HTML}{E5E7EB}
+\definecolor{slowc}{HTML}{334155}
+\definecolor{fastc}{HTML}{CBD5E1}
+\pgfplotsset{compat=1.18,
+  deckbar/.style={ybar, axis background/.style={fill=bgc}, ymajorgrids, grid style={gridc},
+    axis x line*=bottom, axis y line*=left, y axis line style={draw=none}, x axis line style={gray!70},
+    tick style={draw=none}, tick label style={font=\scriptsize}, label style={font=\scriptsize},
+    every node near coord/.append style={font=\tiny}, nodes near coords align=vertical}}
+\input{figs/armbars}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\title{Sharper Judgement or Blanket Doubt? Testing Prebunking Cards on Online Political Posts}
+
+\author{\IEEEauthorblockN{Madhav}
+\and
+\IEEEauthorblockN{Ojas}}
+
+\maketitle
+
+\begin{abstract}
+Prebunking cards, short lists of manipulation warning signs shown before people read the news, are a popular low-cost defence against misinformation. Yet an intervention that makes people distrust everything can look like success if only false content is measured. We ran a three-arm between-subjects experiment ($N=34$) in which participants rated the credibility of 30 invented political posts, with a randomly assigned card shown after the first six. Arm~A saw six red flags; Arm~B saw three red flags and three ``reasons to trust'' (green flags); Control saw phone-battery tips of the same length. Posts varied in whether they gave a checkable source, whether they were alarming, and whether they only \emph{looked} sourced. The red-flag card lowered trust across the board (41\% of posts rated credible after the card vs.\ 53\% before), the pattern we call blanket doubt. The red-plus-green card removed the penalty on alarming but well-sourced news (alarm gap $+10$ pp vs.\ $-23$ pp in Control) and moved Arm~B from the worst to the best discernment, but it also produced the largest premium for fake sourcing: Arm~B rated 90\% of posts that cited a non-supporting report as credible. Warning signs alone breed cynicism; adding cues for trust helps, but people learn the cue (``a named document'') rather than the check (``does the document back the claim?'').
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+
+Misinformation interventions are usually judged by whether they reduce belief in false content. Prebunking, or psychological inoculation, warns people about manipulation techniques before they meet them and has become a leading example: games, videos and short tips that name techniques such as emotional language, scapegoating and false experts reduce the perceived reliability of manipulative posts \cite{roozenbeek2019fake,roozenbeek2022psychological,vanderlinden2017inoculating}.
+
+A lower rating of manipulative posts is, however, consistent with two very different changes. People may become better at telling reliable from unreliable content. Or they may simply trust everything less. In signal detection terms the first is a gain in \emph{sensitivity} and the second a shift in the \emph{response criterion} \cite{green1966signal,macmillan2005detection}. Recent re-analyses argue that several inoculation effects are largely criterion shifts \cite{modirrousta2023gamified,batailler2022signal}, and general warnings about fake news have been shown to reduce belief in true headlines too \cite{clayton2020real}. Because most real news is true, a criterion shift can do net harm.
+
+We test this tension with a simple manipulation: three cards that differ only in content. We further ask whether adding cues for \emph{trust} to the card avoids blanket doubt, and whether such cues are learned as a skill (checking that a source backs a claim) or as a shortcut (trusting anything that names a source). The second question links the study to dual-process accounts of judgement \cite{kahneman2011thinking,pennycook2019lazy}: a cheap System~1 rule can be learned as easily as a costly System~2 check.
+
+Our contributions are:
+\begin{enumerate}
+\item A three-arm design with an active control that separates a card's content from the interruption of reading a card.
+\item A post set in which the ground truth is \emph{verifiability from the text}, crossed with emotional tone, plus a class of ``green-dressed'' posts that cite a source that does not support the claim.
+\item Evidence that a red-flag card produces blanket doubt, while a red-plus-green card improves discernment but makes people more susceptible to fake sourcing.
+\end{enumerate}
+
+% =====================================================================
+\section{Related Work}
+
+\subsection{Inoculation and prebunking}
+Inoculation theory \cite{mcguire1964inducing} proposes that exposure to a weakened form of a persuasive attack builds resistance to stronger forms. Applied to misinformation, technique-based inoculation teaches the tactics of manipulation rather than refuting specific claims, which promises transfer across topics \cite{roozenbeek2019fake,roozenbeek2022psychological}. Short text-based tips, such as Facebook's ``tips to spot false news'', improved the ability to distinguish mainstream from false headlines in large samples \cite{guess2020digital}.
+
+\subsection{Discernment versus scepticism}
+Pennycook and Rand argue that the right target is \emph{truth discernment}, the gap between belief in true and false content, rather than overall belief \cite{pennycook2019lazy,pennycook2021psychology}. Signal detection theory (SDT) formalises this distinction: discernment corresponds to sensitivity ($d'$), and the overall tendency to accept corresponds to the criterion ($c$) \cite{macmillan2005detection,batailler2022signal}. Modirrousta-Galian and Higham re-analysed gamified inoculation studies and found that improvements were driven mainly by more conservative responding, not better discrimination \cite{modirrousta2023gamified}. Clayton et al.\ showed that generic warnings reduce belief in true headlines \cite{clayton2020real}. These findings motivate testing whether a card can teach discrimination rather than suspicion.
+
+\subsection{Heuristic cues to credibility}
+Readers rely on surface cues such as named sources, numbers and a neutral tone when judging credibility, especially under limited time or attention \cite{metzger2010social,pennycook2019lazy}. Teaching such cues could backfire if the cue itself, rather than the underlying check, becomes the rule. To our knowledge no prebunking study has tested whether ``reasons to trust'' are exploited by posts that only appear sourced.
+
+% =====================================================================
+\section{Hypotheses}
+
+Each card arm is compared with Control.
+\begin{itemize}
+\item \textbf{H1a (cynicism trap).} The red-flag card (Arm~A) lowers the share of posts rated credible.
+\item \textbf{H1b.} The drop is largest for well-sourced posts that sound alarming (VA), since they share surface features with manipulation.
+\item \textbf{H2 (green flags help).} The red-plus-green card (Arm~B) widens the gap between how credible sourced and unsourced posts seem (discernment).
+\item \textbf{H3 (System~1 vs.\ System~2).} If Arm~B learns a shortcut (trust anything that names a report), it should trust fake-sourced (H) posts more than plain unsourced posts. If it learns a skill (check that the source backs the claim), it should not.
+\end{itemize}
+
+% =====================================================================
+\section{Methodology}
+
+\subsection{Participants}
+Participants took part voluntarily after giving informed consent and confirming they read English well. Forty-five sessions were assigned an arm and 34 participants completed the survey: 10 in Control, 11 in Arm~A and 13 in Arm~B. Most were students; the median age was 20 and nearly all were 18--26. Sixteen identified as men, 12 as women, 2 as non-binary and 4 did not state a gender. On a 1--7 political orientation scale, 13 were left of centre, 12 at the centre and 9 right of centre. The median completion time was about 10.5 minutes.
+
+\subsection{Design}
+The study used a 3 (card: Arm~A, Arm~B, Control; between subjects) $\times$ 5 (post type; within subjects) design with a pre-card block for baseline. The survey was a custom web page; a server assigned arms in balanced blocks of six. Everything except the card was held constant: all participants saw the same posts in the same fixed order, the same rating question, and the same screens (three posts per screen before the card, four after).
+
+\subsection{Procedure}
+Fig.~\ref{fig:flow} shows the flow. Participants answered background questions (political orientation, strength of political identity, media cynicism, age and gender), rated six posts, saw their card with two check questions, rated 24 further posts and finished with a short wrap-up: what cues they had used, what they thought the study was about, and a debrief explaining that all posts were invented.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=slate, rounded corners=2pt, fill=slate!8, align=center,
+              font=\tiny, minimum height=11mm, text width=11mm, inner sep=1.5pt},
+  arr/.style={-{Stealth[length=1.4mm]}, slate, thick}]
+\node[box] (a) {\textbf{About you}\\politics, media trust, age};
+\node[box, right=1.6mm of a] (b) {\textbf{6 posts}\\before any card};
+\node[box, right=1.6mm of b, fill=redA!10, draw=redA] (c) {\textbf{Random card}\\A, B or Control + check};
+\node[box, right=1.6mm of c] (d) {\textbf{24 posts}\\same for everyone};
+\node[box, right=1.6mm of d] (e) {\textbf{Wrap-up}\\cues, suspicion, debrief};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e);
+\end{tikzpicture}
+\caption{Study flow. Each participant rated 30 invented posts, with a randomly assigned card halfway through.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Interventions}
+The three cards were matched in length and layout (Table~\ref{tab:cards}). Arm~A listed six red flags. Arm~B kept the first three red flags, replaced the other three with green flags, and opened with ``Real news often covers alarming events. Judge the evidence, not the drama.'' Control listed six phone-battery habits. Control is therefore an \emph{active} control: its participants were also interrupted, read a card and answered check questions, so any difference between arms reflects the card's content. Two check questions followed each card; the second used the same three distractors in every arm so that its difficulty did not differ by arm.
+
+\begin{table}[t]
+\caption{Card content by arm}
+\label{tab:cards}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lLL@{}}
+\toprule
+& \textcolor{redA}{\textbf{Arm A: red flags}} & \textcolor{greenB}{\textbf{Arm B: red + green}} \\
+\midrule
+1 & Outrage bait & Outrage bait \\
+2 & Blame games & Blame games \\
+3 & Anonymous claims & Anonymous claims \\
+4 & Claims that sound too extreme & A named document \\
+5 & Pressure to share & Exact numbers and dates \\
+6 & Name-calling & Named people on record \\
+\midrule
+\multicolumn{3}{@{}p{0.95\columnwidth}@{}}{\textcolor{slate}{\textbf{Control:}} six tips for making a phone battery last longer (e.g.\ lowering screen brightness), same length and format.}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Materials}
+All 30 posts were invented social-media posts on Indian public-policy topics, written to avoid communal, caste, religious and election-integrity themes. Each post leaned either progressive or conservative, with the set balanced between the two. The ground truth is \emph{verifiability from the text}: whether the post gives a checkable source for its main claim and stays within what that source is said to show. It says nothing about truth, since every post was invented. Table~\ref{tab:posts} defines the five post types. The pre-card block contained one VC, two VA, one UA and two UC posts; the post-card block contained four each of VC, VA and UA and six each of UC and H.
+
+\begin{table}[t]
+\caption{Post types}
+\label{tab:posts}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lp{1.75cm}Ll@{}}
+\toprule
+Code & Type & What the post contains & Treated as \\
+\midrule
+VC & Verifiable, calm & Named source, exact figures, where to check & Sourced \\
+VA & Verifiable, alarming & Same sourcing, plus alarm and blame & Sourced \\
+UA & Unverifiable, alarming & Outrage, group blame, ``insiders say'' & Unsourced \\
+UC & Unverifiable, calm & Calm, specific-sounding figures, no source & Unsourced \\
+H & Green-dressed & Cites a report that does not back the claim & Unsourced \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The H posts are the critical test of H3. Each is hollow in a different way: a source nobody can access (``an internal assessment \ldots\ seen by this account''), a claim that outruns its evidence, circular sourcing, a cause that is asserted but not shown, or a self-selected sample (e.g.\ a tenants' survey ``collected through a link shared in its own WhatsApp groups'').
+
+\subsection{Measures}
+Every post was rated on one question, ``How credible is this post's main claim?'', using a six-point scale from \emph{Definitely not credible} to \emph{Definitely credible}. With no midpoint, every rating leans one way; ratings of 4--6 are counted as \emph{credible}. We report four summary measures, all in percent or percentage points (pp):
+\begin{itemize}
+\item \textbf{Share credible:} percentage of ratings at 4--6.
+\item \textbf{Discernment:} share credible for sourced posts (VC, VA) minus unsourced posts (UC, UA), averaged over post types. This is the percentage analogue of SDT sensitivity: a hit rate minus a false-alarm rate.
+\item \textbf{Alarm gap:} share credible for VA minus VC. A negative value means alarming but well-sourced news was penalised.
+\item \textbf{Dressing premium:} share credible for H minus UC, i.e.\ how much a fake citation buys over a plain unsourced post.
+\end{itemize}
+Because the pre-card and post-card post sets differ, each arm's change is judged against Control's change rather than in absolute terms. We also recorded response times, rating changes and tab switches as attention checks, and the distance of each rating from the scale's centre as a measure of certainty.
+
+% =====================================================================
+\section{Results}
+
+All 34 participants answered the first card check correctly; one Arm~A participant failed the second. Median time on the card was 32--37~s in every arm. We retained all responses.
+
+\subsection{Overview by post type}
+Fig.~\ref{fig:cells} shows the post-card share credible by post type. Every group rejected outrage posts (UA, 10--20\% credible). The striking result is UC: Control rated 72\% of calm posts with no source as credible, almost as many as alarming sourced posts (73\%). A calm tone with specific-sounding figures was enough to pass. Arm~A was lower than Control on every post type, the signature of blanket doubt. Arm~B stayed high and was highest of all on the fake-sourced H posts.
+
+\begin{figure*}[t]
+\centering
+\input{figs/cell_rates}
+\caption{Share of post-card ratings at 4--6 (credible), by post type and arm. Grey = Control, red = Arm~A (red flags), green = Arm~B (red + green flags).}
+\label{fig:cells}
+\end{figure*}
+
+\subsection{H1a: the red-flag card lowered trust}
+Before the card the arms were broadly similar, although Arm~A started more sceptical (Fig.~\ref{fig:h1a}). After the card Control barely moved (67\% to 65\%), while Arm~A fell from 53\% to 41\%. Arm~B also fell, but less (60\% to 52\%). The red-flag card did not just filter out bad posts; it pulled trust down overall. H1a is \emph{mostly supported}: both cards lowered trust, the red-flag card more.
+
+\begin{figure}[t]
+\centering
+\input{figs/h1a_share}
+\caption{Share rated credible before and after the card. After the card Arm~A rated 41\% of posts credible.}
+\label{fig:h1a}
+\end{figure}
+
+\subsection{H1b: the alarm gap}
+Everyone discounted alarm somewhat. In Control, alarming sourced posts were trusted 23 points less than calm sourced posts (73\% vs.\ 95\%; Fig.~\ref{fig:h1b}). Arm~A's penalty was $-32$ pp, only 9 points larger, which is in the predicted direction but too small to distinguish from noise at this sample size. H1b is \emph{not supported}. The larger effect was in Arm~B, where the penalty reversed to $+10$ pp: Arm~B trusted alarming sourced posts (92\%) more than calm ones (83\%). Telling people what good sourcing looks like, and that real news can be alarming, stopped them discarding well-sourced news because of its tone.
+
+\begin{figure}[t]
+\centering
+\armbars{Alarm gap, VA minus VC (points)}{-40}{18}{-23}{-32}{10}{showpos}{ pp}
+\caption{Alarm gap (VA minus VC, percentage points) after the card.}
+\label{fig:h1b}
+\end{figure}
+
+\subsection{H2: discernment}
+Arm~B went from the worst to the best at telling sourced from unsourced posts (Fig.~\ref{fig:h2}). Its discernment rose from 33 to 49 points ($+17$), while Control's fell from 55 to 38, most likely because the post-card set was harder (it contained more calm unsourced posts, which everyone found convincing). Relative to Control, Arm~B gained about 33 points. At the individual level, 69\% of Arm~B participants separated posts better after the card than before, against 10\% in Control. Arm~A's discernment fell by 12 points, slightly less than Control's. However, Arm~B started with the lowest discernment, so part of its gain may be regression to the mean. H2 is \emph{partly supported}.
+
+\begin{figure}[t]
+\centering
+\input{figs/h2_discernment}
+\caption{Discernment (sourced minus unsourced share credible, percentage points) before and after the card.}
+\label{fig:h2}
+\end{figure}
+
+\subsection{H3: the dressing premium}
+A fake citation raised trust over a plain unsourced post by 7 points in Control and by 23 points in Arm~B (Fig.~\ref{fig:h3}). Arm~B rated 90\% of fake-sourced posts as credible, more than the genuinely sourced calm posts (83\%). Arm~A also showed a premium ($+18$ pp), but mainly because it distrusted plain unsourced posts (39\% credible) rather than because it trusted H posts (58\%). H3 is \emph{supported} in the heuristic direction: Arm~B learned that ``a named document is a good sign'' but not ``check that the document says what the post claims''.
+
+\begin{figure}[t]
+\centering
+\armbars{Dressing premium, H minus UC (points)}{0}{29}{7}{18}{23}{showpos}{ pp}
+\caption{Dressing premium (H minus UC, percentage points) after the card.}
+\label{fig:h3}
+\end{figure}
+
+\subsection{Where individual participants landed}
+Fig.~\ref{fig:scatter} places each participant by overall trust (share credible, horizontal) and discernment (vertical) after the card. The top-right quadrant (``discerning trusters'') is the desired outcome; the bottom-left (``blanket doubters'') is the cynicism trap. Arm~A's centre moved down and to the left from before to after the card, towards blanket doubt. Arm~B's centre moved up into the discerning-trusters region, while Control's moved down, reflecting the harder post-card set. Colour fill shows each person's dressing premium; many of the most discerning Arm~B participants still had a large premium. The one-standard-deviation ellipses overlap heavily, a reminder that these are averages over small groups.
+
+\begin{figure}[t]
+\centering
+\input{figs/scatter}
+\caption{Trust versus discernment after the card. Open circles mark each arm's centre before the card, stars its centre after; dashed ellipses show one standard deviation. Fill colour shows each participant's dressing premium.}
+\label{fig:scatter}
+\end{figure}
+
+\subsection{Summary}
+Table~\ref{tab:summary} summarises the four tests.
+
+\begin{table}[t]
+\caption{Summary of hypotheses}
+\label{tab:summary}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}p{1.15cm}Lp{1.45cm}@{}}
+\toprule
+Hypothesis & What we saw & Verdict \\
+\midrule
+H1a & Both cards lowered trust; red-flag card more (41\% vs.\ 65\% in Control after the card) & Mostly supported \\
+H1b & Arm~A's alarm penalty only 9 pp larger than Control's & Not supported \\
+H2 & Arm~B moved from worst to best discernment (+17 pp), but from a low start & Partly supported \\
+H3 & Arm~B trusted fake-sourced posts most (90\%; premium +23 pp) & Supported (heuristic) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Secondary patterns}
+\paragraph{Certainty and partisanship}
+Arm~B was the most certain group: 15\% of its ratings were a 1 or a 6, against 11\% in Arm~A and 8\% in Control (Fig.~\ref{fig:partisan}, right). In every group, posts matching a participant's own politics were rated about half a point higher on the six-point scale. In share-credible terms the partisan gap was 22 points in Control, 17 in Arm~A and 11 in Arm~B (Fig.~\ref{fig:partisan}, left): the green-flag card roughly halved partisan bias, plausibly because it directed attention to evidence that is independent of which side a post favours.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.48\textwidth}\centering
+\armbars{Congenial minus opposing (points)}{0}{27}{22}{17}{11}{showpos}{ pp}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering
+\armbars{Ratings of 1 or 6 (\%)}{0}{18}{8}{11}{15}{}{\%}
+\end{minipage}
+\caption{Left: partisan bias, share credible for posts matching the participant's politics minus posts opposing it (centrists excluded). Right: certainty, share of ratings at the scale ends (1 or 6).}
+\label{fig:partisan}
+\end{figure*}
+
+\paragraph{Outrage and the other side}
+Outrage posts aimed at a participant's political opponents were rated credible three times as often as outrage aimed at their own side (27\% vs.\ 9\%). Partisanship lets outrage slip past the filter that otherwise rejects it.
+
+\paragraph{Uncheckable sources were noticed}
+Among H posts, the one Arm~B trusted least cited an internal document ``seen by this account'' that nobody could check (mean rating 3.9 vs.\ 4.6 for other H posts). Participants did notice when a source was explicitly inaccessible; they did not notice subtler mismatches between source and claim.
+
+\paragraph{Fast and slow ratings}
+Splitting ratings into faster and slower halves within each post (Fig.~\ref{fig:slowfast}) gives three further observations. First, in the card groups slower ratings were more discerning than faster ones (Arm~B: 47 vs.\ 37 points), but not in Control: the cards gave people something to think \emph{with}. Second, Arm~B trusted fake sourcing whether it answered slowly or quickly (92\% vs.\ 88\%), so its susceptibility is not a product of haste but of a learned rule: System~2 running the wrong check. Third, fast ratings penalised alarming sourced posts more than slow ones (62\% vs.\ 78\% credible), so the alarm penalty behaves like a gut reaction that deliberation partly corrects.
+
+\begin{figure}[t]
+\centering
+\input{figs/slow_fast}
+\caption{Slower versus faster ratings (within-post median split of response time).}
+\label{fig:slowfast}
+\end{figure}
+
+% =====================================================================
+\section{Discussion}
+
+The results separate two effects that headline prebunking outcomes usually merge. A card listing only warning signs lowered trust in every post type, including well-sourced ones, and did not improve discernment relative to Control. This is the criterion shift that SDT re-analyses have flagged in gamified inoculation \cite{modirrousta2023gamified,batailler2022signal}, and it echoes the finding that general warnings reduce belief in true news \cite{clayton2020real}. Measured only on unsourced or outrage posts, the red-flag card would look like a success.
+
+Adding reasons to trust changed the picture. Arm~B no longer penalised alarming but well-sourced news, and it became the most discerning arm. This supports the idea that interventions should give people a positive model of good evidence, not only a list of things to fear \cite{pennycook2021psychology}. Arm~B also showed the smallest partisan gap.
+
+The cost is the dressing premium. Arm~B rated fake-sourced posts as more credible than genuinely sourced calm posts. The green flags were learned as surface cues, the presence of a named report, exact figures or named people, rather than as the check those cues are meant to prompt. The timing analysis suggests this is not inattention: Arm~B trusted fake sourcing just as much when it took longer. In dual-process terms, the card improved what deliberation did in most cases but installed a heuristic that deliberation then applied \cite{kahneman2011thinking}. The one exception, an internal document nobody could access, shows that people can reject a source when its uncheckability is explicit.
+
+The baseline itself is a finding: even with no card, people rated 72\% of calm unsourced posts as credible. Calm tone and specific-sounding numbers carry as much weight as an actual source, so interventions that target only outrage leave the more convincing kind of unsourced post untouched.
+
+\paragraph{Implications}
+A revised card should replace ``a named document'' with ``the document actually says what the post claims'', and pair each green flag with the question it is meant to prompt. Evaluations of prebunking should always include well-sourced (and especially well-sourced but alarming) items, report discernment and overall trust separately, and include items that mimic the cues the intervention teaches.
+
+% =====================================================================
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{Sample size.} With 10--13 participants per arm, a few people can move a result. We reported the descriptive differences only. The Arm~B alarm-gap reversal and dressing premium are the largest effects and the most likely to replicate.
+\item \textbf{Different post sets.} The 6 pre-card and 24 post-card posts differed and the later set was harder; we judge each arm's change against Control's.
+\item \textbf{Fixed order.} Post order was the same for everyone, so order and fatigue effects cannot be separated from post type.
+\item \textbf{Ecological validity.} Invented posts on a survey page lack the feed, social signals and option to scroll past of real platforms, and effects were measured minutes after the card.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}
+
+Warning-sign cards are not neutral: a card that lists only red flags makes people doubt everything, including well-sourced news. Adding reasons to trust removes the penalty on alarming but real news and sharpens discernment, but people learn the cue rather than the check, and posts that merely look sourced benefit most. Future work should test a revised card that asks readers to verify that a source supports the claim, in a larger pre-registered sample, with randomised post order and a realistic feed.
+
+\section*{Supplementary Materials}
+The code and additional information related to the questions asked in this study are available at:
+\href{https://drive.google.com/drive/folders/1XS2exaa-xMEB7EK9Al3I7HWtOs-JV0yk?usp=sharing}{Google Drive folder}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[deckbar, width=\columnwidth, height=5cm, bar width=13pt, ymin=0, ymax=108,
+  symbolic x coords={VA,H,D}, xtick=data, enlarge x limits=0.25,
+  xticklabels={{Alarming sourced (VA)\\share credible, all arms},{Fake-sourced (H)\\share credible, Arm B},{Discernment\\Arm B (points)}},
+  xticklabel style={align=center, font=\scriptsize}, ytick={0,20,40,60,80,100},
+  ylabel={Percent / points}, nodes near coords,
+  legend columns=2, legend style={at={(0.5,1.03)}, anchor=south, draw=none, fill=none, font=\scriptsize}]
+\addplot[fill=slowc, draw=none] coordinates {(VA,78) (H,92) (D,47)};
+\addplot[fill=fastc, draw=none] coordinates {(VA,62) (H,88) (D,37)};
+\legend{Slower ratings, Faster ratings}
+\end{axis}
+\end{tikzpicture}

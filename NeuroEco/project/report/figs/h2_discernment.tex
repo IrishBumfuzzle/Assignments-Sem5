@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{axis}[deckbar, width=\columnwidth, height=5cm, bar width=14pt, ymin=0, ymax=68,
+  symbolic x coords={Before the card,After the card}, xtick=data, enlarge x limits=0.35,
+  ytick={0,20,40,60}, ylabel={Discernment (points)},
+  nodes near coords,
+  legend columns=3, legend style={at={(0.5,1.03)}, anchor=south, draw=none, fill=none, font=\scriptsize}]
+\addplot[fill=slate, draw=none] coordinates {(Before the card,55) (After the card,38)};
+\addplot[fill=redA, draw=none] coordinates {(Before the card,43) (After the card,31)};
+\addplot[fill=greenB, draw=none] coordinates {(Before the card,33) (After the card,49)};
+\legend{Control, Arm A (red flags), Arm B (red + green)}
+\end{axis}
+\end{tikzpicture}

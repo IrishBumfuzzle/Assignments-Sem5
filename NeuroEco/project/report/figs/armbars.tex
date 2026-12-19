@@ -1,0 +1,16 @@
+\pgfplotsset{deckbar/.append style={legend image code/.code={\draw[#1, draw=none] (0cm,-0.08cm) rectangle (0.32cm,0.14cm);}}}
+% \armbars{ylabel}{ymin}{ymax}{control}{armA}{armB}{number format opts}{suffix}
+\newcommand{\armbars}[8]{%
+\begin{tikzpicture}
+\begin{axis}[deckbar, width=0.92\columnwidth, height=4.6cm, bar width=24pt, ymin=#2, ymax=#3,
+  symbolic x coords={Control,Arm A,Arm B}, xtick={Control,Arm A,Arm B}, enlarge x limits=0.3,
+  xticklabels={Control,{Arm A\\(red flags)},{Arm B\\(red + green)}}, xticklabel style={align=center},
+  ylabel={#1}, bar shift=0pt, axis x line*=bottom,
+  nodes near coords={\pgfmathprintnumber[#7]{\pgfplotspointmeta}#8},
+  every node near coord/.append style={font=\scriptsize\bfseries}]
+\addplot[fill=slate, draw=none] coordinates {(Control,#4)};
+\addplot[fill=redA, draw=none] coordinates {(Arm A,#5)};
+\addplot[fill=greenB, draw=none] coordinates {(Arm B,#6)};
+\draw[gray!70] (rel axis cs:0,0) -- (rel axis cs:1,0);
+\end{axis}
+\end{tikzpicture}}
